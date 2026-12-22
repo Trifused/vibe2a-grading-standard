@@ -280,14 +280,14 @@ change scores, so each fix needs a new version (section 11).
 | KI-03 | `robots.txt` and `llms.txt` are read from the submitted host without following redirects | Submitting `example.com` when the site lives at `www.example.com` can make both look missing | Under review |
 | KI-04 | An incomplete MCP file scores lower than no MCP file | Trying MCP can lower a grade | Under review |
 | KI-05 | Code in `<script>` elements inside `<body>` counts as readable text | An empty JavaScript page can pass AIC-01 and AIC-02 | Under review |
-| KI-06 | `<title>` elements inside inline SVG images are added to the page title | A good title can fail SEO-02 | Under review |
+| KI-06 | `<title>` elements inside inline SVG images are added to the page title | A good title can fail SEO-02, and one that is too short can pass | Under review |
 | KI-07 | JSON-LD blocks count as inline scripts in PRF-03 | Structured data can cost performance points | Under review |
 | KI-08 | The practical minimum score is high | An almost empty HTTPS page gets a D | Under review |
 | KI-09 | Only raw HTML is read | Content added by JavaScript isn't seen | Under review |
 | KI-10 | Header values aren't evaluated, and a CSP set in a `<meta>` tag isn't seen | `max-age=0` passes SEC-02, and a very loose CSP passes SEC-03 | Under review |
 | KI-11 | SEC-01 looks at the submitted URL, not the final one | Submitting `http://` loses 35 points even if the site redirects to HTTPS | Under review |
 | KI-12 | Performance doesn't include any speed measurement | A slow site can score 100 | Under review |
-| KI-13 | There is no published calibration yet | We can't yet show how well grades match expert judgment or other tools | Needed before 1.1.0 |
+| KI-13 | Calibration has only started | A [20-site baseline](reference/README.md) exists, but grades haven't been compared with expert judgment or other tools | In progress |
 
 ## 11. Versions and changes
 
@@ -300,8 +300,8 @@ Versions use `MAJOR.MINOR.PATCH`.
 | The method changes | MAJOR | New weights, formula or grade scale |
 
 - Scores are comparable only within the same MAJOR.MINOR version.
-- Every MINOR or MAJOR change is tested on a fixed set of reference sites before
-  and after, and the score changes are published in the
+- Every MINOR or MAJOR change is tested on a fixed [set of reference sites](reference/README.md)
+  before and after, and the score changes are published in the
   [changelog](CHANGELOG.md).
 - TriFused approves every MINOR and MAJOR change.
 - If this document and the scoring code disagree, users get what the code does.

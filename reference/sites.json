@@ -1,0 +1,25 @@
+{
+  "note": "expected is our judgment of how ready the page is for search engines, AI tools and assistive technology. It was written before any score was seen.",
+  "sites": [
+    { "url": "https://www.gov.uk", "kind": "government", "expected": "high", "why": "Server-rendered public service with strong accessibility practice" },
+    { "url": "https://www.w3.org", "kind": "standards", "expected": "high", "why": "Home of the web standards many rules rest on" },
+    { "url": "https://developer.mozilla.org", "kind": "documentation", "expected": "high", "why": "Large, well-structured technical reference" },
+    { "url": "https://www.a11yproject.com", "kind": "community", "expected": "high", "why": "Small site built around accessibility" },
+    { "url": "https://www.wikipedia.org", "kind": "portal", "expected": "middle", "why": "Mostly links, in many languages" },
+    { "url": "https://www.nps.gov", "kind": "government", "expected": "middle", "why": "Image-heavy content site with many authors" },
+    { "url": "https://nodejs.org", "kind": "software project", "expected": "high", "why": "Server-rendered page built with a JavaScript framework" },
+    { "url": "https://pypi.org", "kind": "software registry", "expected": "middle", "why": "Search-first page with little text" },
+    { "url": "https://rubygems.org", "kind": "software registry", "expected": "middle", "why": "Server-rendered app with a short home page" },
+    { "url": "https://docs.stripe.com", "kind": "documentation", "expected": "high", "why": "Commercial documentation with AI-friendly files" },
+    { "url": "https://modelcontextprotocol.io", "kind": "documentation", "expected": "high", "why": "Documentation on a hosted docs platform" },
+    { "url": "https://llmstxt.org", "kind": "single page", "expected": "middle", "why": "Plain static page from the author of the llms.txt proposal" },
+    { "url": "https://python.org", "kind": "redirect", "expected": "middle", "why": "Moves visitors to www.python.org, so it tests redirects" },
+    { "url": "http://info.cern.ch", "kind": "minimal", "expected": "low", "why": "Historic plain page, served over HTTP" },
+    { "url": "https://example.com", "kind": "minimal", "expected": "low", "why": "Reserved example page with almost no content" },
+    { "url": "https://crates.io", "kind": "JavaScript app", "expected": "low", "why": "Content depends on JavaScript" },
+    { "url": "https://excalidraw.com", "kind": "JavaScript app", "expected": "low", "why": "Drawing tool with little readable content" },
+    { "url": "https://techzik.com", "kind": "JavaScript app", "expected": "middle", "why": "Link page with a readable fallback. Run by TriFused" },
+    { "url": "https://trifused.com", "kind": "business", "expected": "middle", "why": "Business site. Run by TriFused" },
+    { "url": "https://vibe2a.com", "kind": "product", "expected": "high", "why": "Built with these rules in mind. Run by TriFused" }
+  ]
+}

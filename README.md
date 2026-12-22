@@ -22,6 +22,7 @@ claim, a security audit, a speed test or legal advice.
   [known issues](STANDARD.md#10-known-issues)
 - [`rules.json`](rules.json): the same rules for software to read
 - [`tests/vectors.json`](tests/vectors.json): sample pages and their exact scores
+- [`reference/`](reference/README.md): 20 real websites and their scores
 - [`CHANGELOG.md`](CHANGELOG.md): what changed and how scores were affected
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): how to challenge a rule or suggest one
 

@@ -1,0 +1,549 @@
+{
+  "grading_version": "1.0.2",
+  "results": [
+    {
+      "url": "https://www.gov.uk",
+      "expected": "high",
+      "captured_at": "2026-12-22T19:19:28.482Z",
+      "snapshot_sha256": "caaa0e54e427498aab4a3023e8190a82b0177632b5ea0368b319e8b4a33a29c8",
+      "overall": 91,
+      "grade": "A",
+      "scores": {
+        "seo": 90,
+        "security": 100,
+        "ai_readiness": 81,
+        "structure": 88,
+        "performance": 100
+      },
+      "failed": [
+        "4 of 4 images missing alt text",
+        "No JSON-LD structured data found",
+        "Title length is 23 characters (recommended: 50-60)",
+        "Meta description is 68 characters (recommended: 150-160)",
+        "Only 3/4 required Open Graph tags present",
+        "No llms.txt file found",
+        "Missing Twitter Card meta tags",
+        "No MCP server endpoint detected",
+        "No WebMCP tools registered (optional, emerging standard)"
+      ]
+    },
+    {
+      "url": "https://www.w3.org",
+      "expected": "high",
+      "captured_at": "2026-12-22T19:19:28.551Z",
+      "snapshot_sha256": "d5760d6208714538334478202529bbcf57d8026d0967ee2124684a6da211558d",
+      "overall": 89,
+      "grade": "B",
+      "scores": {
+        "seo": 85,
+        "security": 100,
+        "ai_readiness": 84,
+        "structure": 85,
+        "performance": 90
+      },
+      "failed": [
+        "7 of 9 images missing alt text",
+        "No JSON-LD structured data found",
+        "Title length is 3 characters (recommended: 50-60)",
+        "Meta description is 184 characters (recommended: 150-160)",
+        "Missing canonical URL",
+        "1 render-blocking scripts in <head>",
+        "No llms.txt file found",
+        "No MCP server endpoint detected",
+        "No WebMCP tools registered (optional, emerging standard)",
+        "No sitemap reference in robots.txt"
+      ]
+    },
+    {
+      "url": "https://developer.mozilla.org",
+      "expected": "high",
+      "captured_at": "2026-12-22T19:19:28.971Z",
+      "snapshot_sha256": "94bec4da9a8319122e46ea3a10df7611dc119859c7a53512116fe90faf46b051",
+      "overall": 94,
+      "grade": "A",
+      "scores": {
+        "seo": 100,
+        "security": 100,
+        "ai_readiness": 80,
+        "structure": 100,
+        "performance": 90
+      },
+      "failed": [
+        "No JSON-LD structured data found",
+        "Many inline scripts/styles (18)",
+        "No Open Graph meta tags found",
+        "No llms.txt file found",
+        "No MCP server endpoint detected",
+        "No WebMCP tools registered (optional, emerging standard)"
+      ]
+    },
+    {
+      "url": "https://www.a11yproject.com",
+      "expected": "high",
+      "captured_at": "2026-12-22T19:19:28.570Z",
+      "snapshot_sha256": "381df693c0ac7e430125bcdb7bcbc6bef42c6c0ccb908276d4308e5decae477e",
+      "overall": 80,
+      "grade": "B",
+      "scores": {
+        "seo": 85,
+        "security": 50,
+        "ai_readiness": 77,
+        "structure": 100,
+        "performance": 90
+      },
+      "failed": [
+        "No JSON-LD structured data found",
+        "Title length is 72 characters (recommended: 50-60)",
+        "Meta description is 83 characters (recommended: 150-160)",
+        "Missing canonical URL",
+        "Missing Content-Security-Policy header",
+        "Missing clickjacking protection (X-Frame-Options or CSP frame-ancestors)",
+        "Missing X-Content-Type-Options: nosniff header",
+        "1 render-blocking scripts in <head>",
+        "No llms.txt file found",
+        "AI crawlers blocked in robots.txt: GPTBot, ClaudeBot",
+        "No skip navigation link found",
+        "Missing Twitter Card meta tags",
+        "No MCP server endpoint detected",
+        "No WebMCP tools registered (optional, emerging standard)",
+        "No sitemap reference in robots.txt"
+      ]
+    },
+    {
+      "url": "https://www.wikipedia.org",
+      "expected": "middle",
+      "captured_at": "2026-12-22T19:19:28.385Z",
+      "snapshot_sha256": "4795d3d68e228174f14622f5775f9538a1199dbc4e103860bd2f22a6ec2ecff5",
+      "overall": 80,
+      "grade": "B",
+      "scores": {
+        "seo": 90,
+        "security": 50,
+        "ai_readiness": 81,
+        "structure": 85,
+        "performance": 100
+      },
+      "failed": [
+        "7 of 7 images missing alt text",
+        "No JSON-LD structured data found",
+        "Title length is 29 characters (recommended: 50-60)",
+        "Missing canonical URL",
+        "Missing Content-Security-Policy header",
+        "Missing clickjacking protection (X-Frame-Options or CSP frame-ancestors)",
+        "Missing X-Content-Type-Options: nosniff header",
+        "No llms.txt file found",
+        "No robots.txt file found",
+        "No skip navigation link found",
+        "Missing Twitter Card meta tags",
+        "No MCP server endpoint detected",
+        "No WebMCP tools registered (optional, emerging standard)"
+      ]
+    },
+    {
+      "url": "https://www.nps.gov",
+      "expected": "middle",
+      "captured_at": "2026-12-22T19:19:38.576Z",
+      "snapshot_sha256": "c020dcaa845d17ee694f9cbf822b5e99f51fa2cd3b91483b4e5b3b6cfb4b9d6a",
+      "overall": 75,
+      "grade": "C",
+      "scores": {
+        "seo": 85,
+        "security": 50,
+        "ai_readiness": 84,
+        "structure": 75,
+        "performance": 80
+      },
+      "failed": [
+        "Missing H1 heading",
+        "No JSON-LD structured data found",
+        "Missing canonical URL",
+        "Missing Content-Security-Policy header",
+        "Missing clickjacking protection (X-Frame-Options or CSP frame-ancestors)",
+        "Missing X-Content-Type-Options: nosniff header",
+        "Missing <main> element",
+        "6 of 20 images missing alt text",
+        "Many inline scripts/styles (11)",
+        "5 render-blocking scripts in <head>",
+        "No llms.txt file found",
+        "Missing Twitter Card meta tags",
+        "No MCP server endpoint detected",
+        "No WebMCP tools registered (optional, emerging standard)"
+      ]
+    },
+    {
+      "url": "https://nodejs.org",
+      "expected": "high",
+      "captured_at": "2026-12-22T19:19:28.980Z",
+      "snapshot_sha256": "d0c991a53152188ace618d2f0dd08550d0132d05fbedbff475721460644bd033",
+      "overall": 84,
+      "grade": "B",
+      "scores": {
+        "seo": 100,
+        "security": 65,
+        "ai_readiness": 88,
+        "structure": 100,
+        "performance": 60
+      },
+      "failed": [
+        "Large HTML size (529KB)",
+        "No JSON-LD structured data found",
+        "Missing Content-Security-Policy header",
+        "Missing clickjacking protection (X-Frame-Options or CSP frame-ancestors)",
+        "Many inline scripts/styles (14)",
+        "1 render-blocking scripts in <head>",
+        "Only 3/4 required Open Graph tags present",
+        "No MCP server endpoint detected",
+        "No WebMCP tools registered (optional, emerging standard)"
+      ]
+    },
+    {
+      "url": "https://pypi.org",
+      "expected": "middle",
+      "captured_at": "2026-12-22T19:19:27.903Z",
+      "snapshot_sha256": "a155bd121257401b4056803fccbb5043ce349105197539fd514bea54598bb218",
+      "overall": 91,
+      "grade": "A",
+      "scores": {
+        "seo": 95,
+        "security": 100,
+        "ai_readiness": 86,
+        "structure": 85,
+        "performance": 90
+      },
+      "failed": [
+        "15 of 16 images missing alt text",
+        "No JSON-LD structured data found",
+        "Meta description is 96 characters (recommended: 150-160)",
+        "1 render-blocking scripts in <head>",
+        "No llms.txt file found",
+        "No MCP server endpoint detected",
+        "No WebMCP tools registered (optional, emerging standard)"
+      ]
+    },
+    {
+      "url": "https://rubygems.org",
+      "expected": "middle",
+      "captured_at": "2026-12-22T19:19:51.553Z",
+      "snapshot_sha256": "7bdf0c19710e3268e6a9176d6e2aa156e4ab91a4c68d0e3c947309318d262751",
+      "overall": 90,
+      "grade": "A",
+      "scores": {
+        "seo": 80,
+        "security": 100,
+        "ai_readiness": 77,
+        "structure": 100,
+        "performance": 100
+      },
+      "failed": [
+        "Missing meta description",
+        "No JSON-LD structured data found",
+        "Missing canonical URL",
+        "No Open Graph meta tags found",
+        "No llms.txt file found",
+        "No skip navigation link found",
+        "Missing Twitter Card meta tags",
+        "No MCP server endpoint detected",
+        "No WebMCP tools registered (optional, emerging standard)",
+        "No sitemap reference in robots.txt"
+      ]
+    },
+    {
+      "url": "https://docs.stripe.com",
+      "expected": "high",
+      "captured_at": "2026-12-22T19:19:29.113Z",
+      "snapshot_sha256": "47e560ee929ef869a47ebdb804a1a9b7b04c96dddacc3f78947f1c5d5f2c2c35",
+      "overall": 86,
+      "grade": "B",
+      "scores": {
+        "seo": 95,
+        "security": 85,
+        "ai_readiness": 90,
+        "structure": 87,
+        "performance": 70
+      },
+      "failed": [
+        "1 of 1 images missing alt text",
+        "Large HTML size (1448KB)",
+        "No JSON-LD structured data found",
+        "Meta description is 52 characters (recommended: 150-160)",
+        "Missing X-Content-Type-Options: nosniff header",
+        "Missing <main> element",
+        "Many inline scripts/styles (12)",
+        "Only 2/4 ARIA landmark regions detected",
+        "No MCP server endpoint detected",
+        "No WebMCP tools registered (optional, emerging standard)"
+      ]
+    },
+    {
+      "url": "https://modelcontextprotocol.io",
+      "expected": "high",
+      "captured_at": "2026-12-22T19:19:29.755Z",
+      "snapshot_sha256": "0049328932f2f67a90bdad66034420c046df60d9fba147ad7052b7004c9a76c5",
+      "overall": 93,
+      "grade": "A",
+      "scores": {
+        "seo": 85,
+        "security": 100,
+        "ai_readiness": 90,
+        "structure": 100,
+        "performance": 90
+      },
+      "failed": [
+        "Missing meta description",
+        "Many inline scripts/styles (27)",
+        "Only 3/4 required Open Graph tags present",
+        "MCP endpoint found but response is incomplete",
+        "No skip navigation link found",
+        "No WebMCP tools registered (optional, emerging standard)"
+      ]
+    },
+    {
+      "url": "https://llmstxt.org",
+      "expected": "middle",
+      "captured_at": "2026-12-22T19:19:29.043Z",
+      "snapshot_sha256": "0743ea9061ccd803f35f86e70ecf945e6d64199be84012022bafc143aaf25b89",
+      "overall": 82,
+      "grade": "B",
+      "scores": {
+        "seo": 90,
+        "security": 35,
+        "ai_readiness": 88,
+        "structure": 100,
+        "performance": 100
+      },
+      "failed": [
+        "No JSON-LD structured data found",
+        "Meta description is 105 characters (recommended: 150-160)",
+        "Missing canonical URL",
+        "Missing Strict-Transport-Security (HSTS) header",
+        "Missing Content-Security-Policy header",
+        "Missing clickjacking protection (X-Frame-Options or CSP frame-ancestors)",
+        "Missing X-Content-Type-Options: nosniff header",
+        "Only 3/4 required Open Graph tags present",
+        "No skip navigation link found",
+        "No MCP server endpoint detected",
+        "No WebMCP tools registered (optional, emerging standard)"
+      ]
+    },
+    {
+      "url": "https://python.org",
+      "expected": "middle",
+      "captured_at": "2026-12-22T19:19:28.946Z",
+      "snapshot_sha256": "e3cce24aba4229a3f5bacd508c7d4ff9a4102948b5aba3d19fb019791957476b",
+      "overall": 83,
+      "grade": "B",
+      "scores": {
+        "seo": 80,
+        "security": 65,
+        "ai_readiness": 91,
+        "structure": 90,
+        "performance": 90
+      },
+      "failed": [
+        "Title length is 21 characters (recommended: 50-60)",
+        "Meta description is 52 characters (recommended: 150-160)",
+        "Multiple H1 headings found (5)",
+        "Missing canonical URL",
+        "Missing Content-Security-Policy header",
+        "Missing X-Content-Type-Options: nosniff header",
+        "Missing <main> element",
+        "1 render-blocking scripts in <head>",
+        "No llms.txt file found",
+        "No robots.txt file found",
+        "Missing Twitter Card meta tags",
+        "No MCP server endpoint detected",
+        "No WebMCP tools registered (optional, emerging standard)"
+      ]
+    },
+    {
+      "url": "http://info.cern.ch",
+      "expected": "low",
+      "captured_at": "2026-12-22T19:19:51.830Z",
+      "snapshot_sha256": "897a41768c9f3bb2b378a9cc91bd470d3b0e85dc1c1cc0325389989436b95de3",
+      "overall": 66,
+      "grade": "D",
+      "scores": {
+        "seo": 75,
+        "security": 15,
+        "ai_readiness": 59,
+        "structure": 90,
+        "performance": 100
+      },
+      "failed": [
+        "Missing meta description",
+        "Site is not served over HTTPS",
+        "Very little content in initial HTML (likely client-side rendered)",
+        "No JSON-LD structured data found",
+        "Title length is 19 characters (recommended: 50-60)",
+        "Missing canonical URL",
+        "Missing Content-Security-Policy header",
+        "Missing clickjacking protection (X-Frame-Options or CSP frame-ancestors)",
+        "Missing X-Content-Type-Options: nosniff header",
+        "Missing <main> element",
+        "No <noscript> fallback content",
+        "Only 1/4 ARIA landmark regions detected",
+        "No Open Graph meta tags found",
+        "No llms.txt file found",
+        "No robots.txt file found",
+        "No skip navigation link found",
+        "Missing Twitter Card meta tags",
+        "No MCP server endpoint detected",
+        "No WebMCP tools registered (optional, emerging standard)"
+      ]
+    },
+    {
+      "url": "https://example.com",
+      "expected": "low",
+      "captured_at": "2026-12-22T19:19:28.381Z",
+      "snapshot_sha256": "fcdf5afbac647084b287a0237026fdcb203857df32925f944964f17c9fc37022",
+      "overall": 63,
+      "grade": "D",
+      "scores": {
+        "seo": 65,
+        "security": 35,
+        "ai_readiness": 59,
+        "structure": 65,
+        "performance": 100
+      },
+      "failed": [
+        "Missing meta description",
+        "Missing H1 heading",
+        "No heading hierarchy found",
+        "Very little content in initial HTML (likely client-side rendered)",
+        "No JSON-LD structured data found",
+        "Title length is 14 characters (recommended: 50-60)",
+        "Missing canonical URL",
+        "Missing Strict-Transport-Security (HSTS) header",
+        "Missing Content-Security-Policy header",
+        "Missing clickjacking protection (X-Frame-Options or CSP frame-ancestors)",
+        "Missing X-Content-Type-Options: nosniff header",
+        "No semantic HTML elements found",
+        "No <noscript> fallback content",
+        "Only 0/4 ARIA landmark regions detected",
+        "No Open Graph meta tags found",
+        "No llms.txt file found",
+        "No robots.txt file found",
+        "No skip navigation link found",
+        "Missing Twitter Card meta tags",
+        "No MCP server endpoint detected",
+        "No WebMCP tools registered (optional, emerging standard)"
+      ]
+    },
+    {
+      "url": "https://crates.io",
+      "expected": "low",
+      "captured_at": "2026-12-22T19:19:28.375Z",
+      "snapshot_sha256": "13925633cc66780f0a95d9dc907b1760fc09acb06c1b92be1804bb900bfea1c0",
+      "overall": 80,
+      "grade": "B",
+      "scores": {
+        "seo": 70,
+        "security": 80,
+        "ai_readiness": 87,
+        "structure": 65,
+        "performance": 100
+      },
+      "failed": [
+        "Missing meta description",
+        "Missing H1 heading",
+        "No heading hierarchy found",
+        "No JSON-LD structured data found",
+        "Missing canonical URL",
+        "Missing Content-Security-Policy header",
+        "No semantic HTML elements found",
+        "Only 0/4 ARIA landmark regions detected",
+        "Only 3/4 required Open Graph tags present",
+        "No skip navigation link found",
+        "No MCP server endpoint detected",
+        "No WebMCP tools registered (optional, emerging standard)",
+        "No sitemap reference in robots.txt"
+      ]
+    },
+    {
+      "url": "https://excalidraw.com",
+      "expected": "low",
+      "captured_at": "2026-12-22T19:19:28.448Z",
+      "snapshot_sha256": "f733f47163b02140b9349ca5a445c67aebb305071f92e07eb6abfda78ac7ccef",
+      "overall": 86,
+      "grade": "B",
+      "scores": {
+        "seo": 95,
+        "security": 65,
+        "ai_readiness": 84,
+        "structure": 90,
+        "performance": 100
+      },
+      "failed": [
+        "No JSON-LD structured data found",
+        "Title length is 21 characters (recommended: 50-60)",
+        "Missing Content-Security-Policy header",
+        "Missing clickjacking protection (X-Frame-Options or CSP frame-ancestors)",
+        "Missing <main> element",
+        "Only 1/4 ARIA landmark regions detected",
+        "No llms.txt file found",
+        "No skip navigation link found",
+        "Missing Twitter Card meta tags",
+        "No MCP server endpoint detected",
+        "No WebMCP tools registered (optional, emerging standard)"
+      ]
+    },
+    {
+      "url": "https://techzik.com",
+      "expected": "middle",
+      "captured_at": "2026-12-22T19:19:29.136Z",
+      "snapshot_sha256": "d2ba498ceaaa70c9059d32f2fe0cd0a7f4f05887e04238145800cdbdb2f2906e",
+      "overall": 90,
+      "grade": "A",
+      "scores": {
+        "seo": 100,
+        "security": 50,
+        "ai_readiness": 100,
+        "structure": 100,
+        "performance": 100
+      },
+      "failed": [
+        "Missing Content-Security-Policy header",
+        "Missing clickjacking protection (X-Frame-Options or CSP frame-ancestors)",
+        "Missing X-Content-Type-Options: nosniff header"
+      ]
+    },
+    {
+      "url": "https://trifused.com",
+      "expected": "middle",
+      "captured_at": "2026-12-22T19:19:29.095Z",
+      "snapshot_sha256": "166f0869cf56c5fbb28e81206d8a16f7a8361aa59434555cf7509cc46d421b25",
+      "overall": 97,
+      "grade": "A",
+      "scores": {
+        "seo": 100,
+        "security": 100,
+        "ai_readiness": 100,
+        "structure": 85,
+        "performance": 100
+      },
+      "failed": [
+        "No semantic HTML elements found",
+        "Only 0/4 ARIA landmark regions detected",
+        "No WebMCP tools registered (optional, emerging standard)"
+      ]
+    },
+    {
+      "url": "https://vibe2a.com",
+      "expected": "high",
+      "captured_at": "2026-12-22T19:19:29.337Z",
+      "snapshot_sha256": "0abf9d191f68def493e763f87d523a01a72df916674d2979d2bd40c0a19f33b3",
+      "overall": 100,
+      "grade": "A",
+      "scores": {
+        "seo": 100,
+        "security": 100,
+        "ai_readiness": 100,
+        "structure": 100,
+        "performance": 100
+      },
+      "failed": [
+        "No WebMCP tools registered (optional, emerging standard)"
+      ]
+    }
+  ]
+}
