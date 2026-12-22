@@ -1,7 +1,7 @@
 # Vibe2A Website Grading Standard
 
 **Status:** Public draft, open for comment  
-**Grading version:** 1.0.2  
+**Grading version:** 1.1.0  
 **Maintainer:** TriFused
 
 This document explains how [Vibe2A](https://vibe2a.com) turns one public web
@@ -123,7 +123,7 @@ judge whether its value is effective (KI-10).
 | STR-02 | The page has an `h1` and an `h3` but no `h2` | −10 | WCAG 2.2 SC 1.3.1 (related) (convention) |
 | STR-03 | The page has none of `nav`, `main`, `article`, `section`, `aside`, `header`, `footer` | −15 | WHATWG HTML; WCAG 2.2 SC 1.3.1 (related) (guidance) |
 | STR-04 | The page has some of those elements but no `<main>` | −10 | WHATWG HTML (guidance) |
-| STR-05 | An `<img>` has a missing or empty `alt` | −3 per image, up to −15 | WCAG 2.2 SC 1.1.1 (see KI-02) (standard) |
+| STR-05 | An `<img>` has no `alt` attribute (`alt=""` passes) | −3 per image, up to −15 | WCAG 2.2 SC 1.1.1 (standard) |
 
 STR-01 and STR-02 can't both apply, and neither can STR-03 and STR-04.
 
@@ -169,7 +169,8 @@ Text score:
 | AIC-01 | The raw HTML body has fewer than 500 characters of text | −35 | Vibe2A threshold (convention) |
 | AIC-02 | The raw HTML body has fewer than 1,000 characters of text and there is no `<noscript>` text | −10 | Vibe2A threshold (convention) |
 
-Runs of whitespace count as one character.
+Text inside `<script>`, `<style>` and `<template>` isn't counted. `<noscript>` text
+is. Runs of whitespace count as one character.
 
 Agent access score:
 
@@ -270,16 +271,14 @@ rounded to **61, grade D**. That is too generous for an almost empty page
 
 ## 10. Known issues
 
-These are real behaviors of version 1.0.2. Fixing most of them would
+These are real behaviors of version 1.1.0. Fixing most of them would
 change scores, so each fix needs a new version (section 11).
 
 | ID | Issue | Effect | Status |
 |---|---|---|---|
 | KI-01 | Blocking only model-training crawlers costs the same as blocking AI search crawlers | A reasonable content choice loses 20 crawlability points | Under review |
-| KI-02 | STR-05 treats `alt=""` as missing, although it is correct for decorative images | Correct pages can lose up to 15 structure points | Planned for 1.1.0 |
 | KI-03 | `robots.txt` and `llms.txt` are read from the submitted host without following redirects | Submitting `example.com` when the site lives at `www.example.com` can make both look missing | Under review |
 | KI-04 | An incomplete MCP file scores lower than no MCP file | Trying MCP can lower a grade | Under review |
-| KI-05 | Code in `<script>` elements inside `<body>` counts as readable text | An empty JavaScript page can pass AIC-01 and AIC-02 | Under review |
 | KI-06 | `<title>` elements inside inline SVG images are added to the page title | A good title can fail SEO-02, and one that is too short can pass | Under review |
 | KI-07 | JSON-LD blocks count as inline scripts in PRF-03 | Structured data can cost performance points | Under review |
 | KI-08 | The practical minimum score is high | An almost empty HTTPS page gets a D | Under review |
@@ -288,6 +287,9 @@ change scores, so each fix needs a new version (section 11).
 | KI-11 | SEC-01 looks at the submitted URL, not the final one | Submitting `http://` loses 35 points even if the site redirects to HTTPS | Under review |
 | KI-12 | Performance doesn't include any speed measurement | A slow site can score 100 | Under review |
 | KI-13 | Calibration has only started | A [20-site baseline](reference/README.md) exists, but grades haven't been compared with expert judgment or other tools | In progress |
+
+Fixed in 1.1.0: KI-02 (`alt=""` treated as missing) and KI-05 (script code counted as
+text). IDs of fixed issues aren't reused.
 
 ## 11. Versions and changes
 

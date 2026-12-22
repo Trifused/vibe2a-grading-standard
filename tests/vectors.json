@@ -1,5 +1,5 @@
 {
-  "grading_version": "1.0.2",
+  "grading_version": "1.1.0",
   "note": "Expected scores were produced by running the Vibe2A scoring code on these inputs. The inputs are invented pages; nothing was fetched.",
   "vectors": [
     {
@@ -291,6 +291,84 @@
       }
     },
     {
+      "name": "inline-script-only",
+      "about": "An empty app page whose body holds only script code. Code does not count as text.",
+      "input": {
+        "url": "https://example.com",
+        "response_headers": {
+          "strict-transport-security": "max-age=31536000",
+          "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
+          "x-content-type-options": "nosniff"
+        },
+        "html": "<!DOCTYPE html><html><head><title>App</title></head><body><div id=\"root\"></div><script>var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;var a = 1;</script></body></html>",
+        "files": {
+          "/llms.txt": {
+            "contentType": "text/plain",
+            "body": "# Example\n\n> A sample site used to test the grading rules.\n\nhttps://example.com/about\n"
+          },
+          "/robots.txt": {
+            "contentType": "text/plain",
+            "body": "User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n"
+          }
+        }
+      },
+      "rules_applied": [
+        {
+          "id": "SEO-02"
+        },
+        {
+          "id": "SEO-03"
+        },
+        {
+          "id": "SEO-05"
+        },
+        {
+          "id": "SEO-07"
+        },
+        {
+          "id": "STR-01"
+        },
+        {
+          "id": "STR-03"
+        },
+        {
+          "id": "AIC-01"
+        },
+        {
+          "id": "AIC-02"
+        },
+        {
+          "id": "AIA-01"
+        },
+        {
+          "id": "AIA-02"
+        },
+        {
+          "id": "AIS-01"
+        },
+        {
+          "id": "AIS-04"
+        },
+        {
+          "id": "AIS-06"
+        },
+        {
+          "id": "AIR-04"
+        }
+      ],
+      "mcp": "not_detected",
+      "webmcp": false,
+      "expected": {
+        "seo": 65,
+        "security": 100,
+        "ai_readiness": 67,
+        "structure": 65,
+        "performance": 100,
+        "overall": 78,
+        "grade": "C"
+      }
+    },
+    {
       "name": "training-crawler-blocked",
       "about": "Blocks one model-training crawler and allows the rest (KI-01).",
       "input": {
@@ -462,7 +540,7 @@
     },
     {
       "name": "mixed-content",
-      "about": "Common content and markup problems, including an empty alt (KI-02).",
+      "about": "Common content and markup problems, including one missing alt and one empty alt.",
       "input": {
         "url": "https://example.com",
         "response_headers": {
@@ -496,8 +574,7 @@
           "id": "STR-02"
         },
         {
-          "id": "STR-05",
-          "count": 2
+          "id": "STR-05"
         },
         {
           "id": "PRF-04"
@@ -533,9 +610,9 @@
         "seo": 85,
         "security": 100,
         "ai_readiness": 83,
-        "structure": 84,
+        "structure": 87,
         "performance": 90,
-        "overall": 88,
+        "overall": 89,
         "grade": "B"
       }
     },

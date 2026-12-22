@@ -1,7 +1,7 @@
 {
   "name": "Vibe2A Website Grading Standard",
   "status": "public-draft",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "url_note": "STANDARD.md is the explanation; this file holds the values.",
   "grade_scale": [
     {
@@ -250,9 +250,9 @@
     {
       "id": "STR-05",
       "category": "structure",
-      "check": "An `<img>` has a missing or empty `alt`",
+      "check": "An `<img>` has no `alt` attribute (`alt=\"\"` passes)",
       "points": -3,
-      "basis": "WCAG 2.2 SC 1.1.1 (see KI-02)",
+      "basis": "WCAG 2.2 SC 1.1.1",
       "basis_type": "standard",
       "per": "image",
       "max_deduction": 15

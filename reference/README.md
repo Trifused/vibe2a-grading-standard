@@ -35,6 +35,12 @@ page at one moment. It isn't a judgment of the site or the people who run it.
 Full results, including every failed check, are in
 [`results/1.0.2.json`](results/1.0.2.json).
 
+## Grading 1.1.0 on the same pages
+
+Eight sites changed: six rose by 1 to 3 points and two JavaScript apps fell by 3.
+See the [changelog](../CHANGELOG.md) for each score and
+[`results/1.1.0.json`](results/1.1.0.json) for full results.
+
 ## What the baseline shows
 
 - **Scores run high.** No site got an F, and the lowest score is 63.
