@@ -1,0 +1,468 @@
+{
+  "name": "Vibe2A Website Grading Standard",
+  "status": "public-draft",
+  "version": "1.0.2",
+  "url_note": "STANDARD.md is the explanation; this file holds the values.",
+  "grade_scale": [
+    {
+      "grade": "A",
+      "min": 90
+    },
+    {
+      "grade": "B",
+      "min": 80
+    },
+    {
+      "grade": "C",
+      "min": 70
+    },
+    {
+      "grade": "D",
+      "min": 60
+    },
+    {
+      "grade": "F",
+      "min": 0
+    }
+  ],
+  "category_start": 100,
+  "weights": {
+    "seo": 0.2,
+    "security": 0.2,
+    "ai_readiness": 0.25,
+    "structure": 0.2,
+    "performance": 0.15
+  },
+  "ai_readiness": {
+    "parts": {
+      "content": 0.3,
+      "structured_data": 0.25,
+      "mcp": 0.2,
+      "crawlability": 0.25
+    },
+    "content_blend": {
+      "content": 0.9,
+      "agent_access": 0.1
+    },
+    "crawlability_blend_when_webmcp": {
+      "crawlability": 0.9,
+      "webmcp": 0.1
+    },
+    "not_detected": "MCP is left out and the remaining weights are divided by their sum. WebMCP is left out of the blend.",
+    "mcp_scores": {
+      "valid": 100,
+      "incomplete": 60,
+      "invalid_json": 40
+    },
+    "webmcp_score_when_detected": 100
+  },
+  "ai_crawlers": [
+    {
+      "token": "GPTBot",
+      "operator": "OpenAI",
+      "purpose": "training"
+    },
+    {
+      "token": "OAI-SearchBot",
+      "operator": "OpenAI",
+      "purpose": "search"
+    },
+    {
+      "token": "ChatGPT-User",
+      "operator": "OpenAI",
+      "purpose": "user"
+    },
+    {
+      "token": "ClaudeBot",
+      "operator": "Anthropic",
+      "purpose": "training"
+    },
+    {
+      "token": "Claude-SearchBot",
+      "operator": "Anthropic",
+      "purpose": "search"
+    },
+    {
+      "token": "Claude-User",
+      "operator": "Anthropic",
+      "purpose": "user"
+    },
+    {
+      "token": "PerplexityBot",
+      "operator": "Perplexity",
+      "purpose": "search"
+    },
+    {
+      "token": "Perplexity-User",
+      "operator": "Perplexity",
+      "purpose": "user"
+    },
+    {
+      "token": "Google-Extended",
+      "operator": "Google",
+      "purpose": "training"
+    },
+    {
+      "token": "Applebot-Extended",
+      "operator": "Apple",
+      "purpose": "training"
+    },
+    {
+      "token": "Meta-ExternalAgent",
+      "operator": "Meta",
+      "purpose": "training"
+    },
+    {
+      "token": "CCBot",
+      "operator": "Common Crawl",
+      "purpose": "training"
+    }
+  ],
+  "rules": [
+    {
+      "id": "SEO-01",
+      "category": "seo",
+      "check": "The `<title>` is missing or empty",
+      "points": -15,
+      "basis": "Google Search Essentials",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "SEO-02",
+      "category": "seo",
+      "check": "The title is shorter than 30 or longer than 70 characters",
+      "points": -5,
+      "basis": "Common practice; Google sets no fixed length",
+      "basis_type": "convention"
+    },
+    {
+      "id": "SEO-03",
+      "category": "seo",
+      "check": "The meta description is missing or empty",
+      "points": -15,
+      "basis": "Google Search Essentials",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "SEO-04",
+      "category": "seo",
+      "check": "The meta description is shorter than 120 or longer than 160 characters",
+      "points": -5,
+      "basis": "Common practice; Google sets no fixed length",
+      "basis_type": "convention"
+    },
+    {
+      "id": "SEO-05",
+      "category": "seo",
+      "check": "The page has no `<h1>`",
+      "points": -10,
+      "basis": "Common practice",
+      "basis_type": "convention"
+    },
+    {
+      "id": "SEO-06",
+      "category": "seo",
+      "check": "The page has more than one `<h1>`",
+      "points": -5,
+      "basis": "Common practice; HTML allows it",
+      "basis_type": "convention"
+    },
+    {
+      "id": "SEO-07",
+      "category": "seo",
+      "check": "There is no `<link rel=\"canonical\">` with an `href`",
+      "points": -5,
+      "basis": "RFC 6596; Google Search guidance",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "SEC-01",
+      "category": "security",
+      "check": "The submitted URL is not `https://`",
+      "points": -35,
+      "basis": "OWASP Secure Headers Project",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "SEC-02",
+      "category": "security",
+      "check": "An HTTPS page has no `Strict-Transport-Security` header",
+      "points": -15,
+      "basis": "RFC 6797",
+      "basis_type": "standard"
+    },
+    {
+      "id": "SEC-03",
+      "category": "security",
+      "check": "There is no `Content-Security-Policy` response header",
+      "points": -20,
+      "basis": "W3C CSP Level 3; OWASP Secure Headers Project",
+      "basis_type": "standard"
+    },
+    {
+      "id": "SEC-04",
+      "category": "security",
+      "check": "There is neither an `X-Frame-Options` header nor `frame-ancestors` in the CSP header",
+      "points": -15,
+      "basis": "W3C CSP Level 3; RFC 7034",
+      "basis_type": "standard"
+    },
+    {
+      "id": "SEC-05",
+      "category": "security",
+      "check": "`X-Content-Type-Options` is not `nosniff`",
+      "points": -15,
+      "basis": "OWASP Secure Headers Project",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "STR-01",
+      "category": "structure",
+      "check": "The page has no headings (`h1` to `h6`)",
+      "points": -20,
+      "basis": "WCAG 2.2 SC 1.3.1 (related)",
+      "basis_type": "standard"
+    },
+    {
+      "id": "STR-02",
+      "category": "structure",
+      "check": "The page has an `h1` and an `h3` but no `h2`",
+      "points": -10,
+      "basis": "WCAG 2.2 SC 1.3.1 (related)",
+      "basis_type": "convention"
+    },
+    {
+      "id": "STR-03",
+      "category": "structure",
+      "check": "The page has none of `nav`, `main`, `article`, `section`, `aside`, `header`, `footer`",
+      "points": -15,
+      "basis": "WHATWG HTML; WCAG 2.2 SC 1.3.1 (related)",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "STR-04",
+      "category": "structure",
+      "check": "The page has some of those elements but no `<main>`",
+      "points": -10,
+      "basis": "WHATWG HTML",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "STR-05",
+      "category": "structure",
+      "check": "An `<img>` has a missing or empty `alt`",
+      "points": -3,
+      "basis": "WCAG 2.2 SC 1.1.1 (see KI-02)",
+      "basis_type": "standard",
+      "per": "image",
+      "max_deduction": 15
+    },
+    {
+      "id": "PRF-01",
+      "category": "performance",
+      "check": "The HTML is over 500 KB",
+      "points": -20,
+      "basis": "Vibe2A threshold",
+      "basis_type": "convention"
+    },
+    {
+      "id": "PRF-02",
+      "category": "performance",
+      "check": "The HTML is over 200 KB, up to 500 KB",
+      "points": -10,
+      "basis": "Vibe2A threshold",
+      "basis_type": "convention"
+    },
+    {
+      "id": "PRF-03",
+      "category": "performance",
+      "check": "There are more than 10 inline `<script>` and `<style>` elements in total",
+      "points": -10,
+      "basis": "Vibe2A threshold",
+      "basis_type": "convention"
+    },
+    {
+      "id": "PRF-04",
+      "category": "performance",
+      "check": "At least one render-blocking script is in `<head>`",
+      "points": -10,
+      "basis": "Lighthouse render-blocking guidance",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "AIC-01",
+      "category": "ai_readiness",
+      "part": "content",
+      "check": "The raw HTML body has fewer than 500 characters of text",
+      "points": -35,
+      "basis": "Vibe2A threshold",
+      "basis_type": "convention"
+    },
+    {
+      "id": "AIC-02",
+      "category": "ai_readiness",
+      "part": "content",
+      "check": "The raw HTML body has fewer than 1,000 characters of text and there is no `<noscript>` text",
+      "points": -10,
+      "basis": "Vibe2A threshold",
+      "basis_type": "convention"
+    },
+    {
+      "id": "AIA-01",
+      "category": "ai_readiness",
+      "part": "agent_access",
+      "check": "Fewer than 3 of 4 landmarks are present (main, nav, header, footer; elements or ARIA roles)",
+      "points": -15,
+      "basis": "WAI-ARIA landmarks",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "AIA-02",
+      "category": "ai_readiness",
+      "part": "agent_access",
+      "check": "There is no skip link to `#main`, `#content`, `#skip`, `#maincontent` or `#main-content`",
+      "points": -5,
+      "basis": "WCAG 2.2 SC 2.4.1 (related)",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "AIA-03",
+      "category": "ai_readiness",
+      "part": "agent_access",
+      "check": "One of the first 10 images has no `alt` attribute (`alt=\"\"` passes)",
+      "points": -5,
+      "basis": "WCAG 2.2 SC 1.1.1",
+      "basis_type": "standard",
+      "per": "image",
+      "max_deduction": 20
+    },
+    {
+      "id": "AIS-01",
+      "category": "ai_readiness",
+      "part": "structured_data",
+      "check": "There is no JSON-LD block",
+      "points": -30,
+      "basis": "schema.org; W3C JSON-LD 1.1",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "AIS-02",
+      "category": "ai_readiness",
+      "part": "structured_data",
+      "check": "A JSON-LD block is not valid JSON",
+      "points": -15,
+      "basis": "W3C JSON-LD 1.1",
+      "basis_type": "standard",
+      "per": "block",
+      "max_deduction": 100
+    },
+    {
+      "id": "AIS-03",
+      "category": "ai_readiness",
+      "part": "structured_data",
+      "check": "There is valid JSON-LD, but no organization type or `WebSite` in it",
+      "points": -10,
+      "basis": "schema.org",
+      "basis_type": "convention"
+    },
+    {
+      "id": "AIS-04",
+      "category": "ai_readiness",
+      "part": "structured_data",
+      "check": "None of `og:title`, `og:description`, `og:image`, `og:type` is present",
+      "points": -20,
+      "basis": "Open Graph protocol",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "AIS-05",
+      "category": "ai_readiness",
+      "part": "structured_data",
+      "check": "One to three of those four Open Graph tags are present",
+      "points": -10,
+      "basis": "Open Graph protocol",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "AIS-06",
+      "category": "ai_readiness",
+      "part": "structured_data",
+      "check": "There is no `twitter:card` tag",
+      "points": -5,
+      "basis": "X (Twitter) Cards",
+      "basis_type": "convention"
+    },
+    {
+      "id": "AIR-01",
+      "category": "ai_readiness",
+      "part": "crawlability",
+      "check": "No usable `/llms.txt` was found",
+      "points": -15,
+      "basis": "llms.txt proposal",
+      "basis_type": "emerging"
+    },
+    {
+      "id": "AIR-02",
+      "category": "ai_readiness",
+      "part": "crawlability",
+      "check": "`/llms.txt` has no line starting with `# `",
+      "points": -5,
+      "basis": "llms.txt proposal",
+      "basis_type": "emerging"
+    },
+    {
+      "id": "AIR-03",
+      "category": "ai_readiness",
+      "part": "crawlability",
+      "check": "`/llms.txt` contains no absolute URL",
+      "points": -5,
+      "basis": "llms.txt proposal",
+      "basis_type": "emerging"
+    },
+    {
+      "id": "AIR-04",
+      "category": "ai_readiness",
+      "part": "crawlability",
+      "check": "`/llms.txt` has both a heading and an absolute URL",
+      "points": 10,
+      "basis": "llms.txt proposal",
+      "basis_type": "emerging"
+    },
+    {
+      "id": "AIR-05",
+      "category": "ai_readiness",
+      "part": "crawlability",
+      "check": "`robots.txt` blocks at least one listed AI crawler from `/` (deducted once)",
+      "points": -20,
+      "basis": "RFC 9309 (see KI-01)",
+      "basis_type": "convention"
+    },
+    {
+      "id": "AIR-06",
+      "category": "ai_readiness",
+      "part": "crawlability",
+      "check": "`robots.txt` exists but has no `Sitemap:` line",
+      "points": -5,
+      "basis": "sitemaps.org",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "AIR-07",
+      "category": "ai_readiness",
+      "part": "crawlability",
+      "check": "No usable `/robots.txt` was found",
+      "points": -10,
+      "basis": "RFC 9309",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "AIR-08",
+      "category": "ai_readiness",
+      "part": "crawlability",
+      "check": "WebMCP tools were detected",
+      "points": 5,
+      "basis": "WebMCP draft",
+      "basis_type": "emerging"
+    }
+  ]
+}

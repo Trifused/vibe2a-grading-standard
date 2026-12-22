@@ -1,0 +1,677 @@
+{
+  "grading_version": "1.0.2",
+  "note": "Expected scores were produced by running the Vibe2A scoring code on these inputs. The inputs are invented pages; nothing was fetched.",
+  "vectors": [
+    {
+      "name": "full-marks",
+      "about": "Passes every check. MCP and WebMCP are absent and are not counted.",
+      "input": {
+        "url": "https://example.com",
+        "response_headers": {
+          "strict-transport-security": "max-age=31536000",
+          "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
+          "x-content-type-options": "nosniff"
+        },
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"i\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example\"}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "files": {
+          "/llms.txt": {
+            "contentType": "text/plain",
+            "body": "# Example\n\n> A sample site used to test the grading rules.\n\nhttps://example.com/about\n"
+          },
+          "/robots.txt": {
+            "contentType": "text/plain",
+            "body": "User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n"
+          }
+        }
+      },
+      "rules_applied": [
+        {
+          "id": "AIR-04"
+        }
+      ],
+      "mcp": "not_detected",
+      "webmcp": false,
+      "expected": {
+        "seo": 100,
+        "security": 100,
+        "ai_readiness": 100,
+        "structure": 100,
+        "performance": 100,
+        "overall": 100,
+        "grade": "A"
+      }
+    },
+    {
+      "name": "bare-https",
+      "about": "A nearly empty HTTPS page that fails the main checks.",
+      "input": {
+        "url": "https://example.com",
+        "response_headers": {},
+        "html": "<html><head></head><body><p>Hi</p></body></html>",
+        "files": {}
+      },
+      "rules_applied": [
+        {
+          "id": "SEO-01"
+        },
+        {
+          "id": "SEO-03"
+        },
+        {
+          "id": "SEO-05"
+        },
+        {
+          "id": "SEO-07"
+        },
+        {
+          "id": "SEC-02"
+        },
+        {
+          "id": "SEC-03"
+        },
+        {
+          "id": "SEC-04"
+        },
+        {
+          "id": "SEC-05"
+        },
+        {
+          "id": "STR-01"
+        },
+        {
+          "id": "STR-03"
+        },
+        {
+          "id": "AIC-01"
+        },
+        {
+          "id": "AIC-02"
+        },
+        {
+          "id": "AIA-01"
+        },
+        {
+          "id": "AIA-02"
+        },
+        {
+          "id": "AIS-01"
+        },
+        {
+          "id": "AIS-04"
+        },
+        {
+          "id": "AIS-06"
+        },
+        {
+          "id": "AIR-01"
+        },
+        {
+          "id": "AIR-07"
+        }
+      ],
+      "mcp": "not_detected",
+      "webmcp": false,
+      "expected": {
+        "seo": 55,
+        "security": 35,
+        "ai_readiness": 59,
+        "structure": 65,
+        "performance": 100,
+        "overall": 61,
+        "grade": "D"
+      }
+    },
+    {
+      "name": "bare-http",
+      "about": "The same page submitted as http://. HSTS is not checked on HTTP.",
+      "input": {
+        "url": "http://example.com",
+        "response_headers": {},
+        "html": "<html><head></head><body><p>Hi</p></body></html>",
+        "files": {}
+      },
+      "rules_applied": [
+        {
+          "id": "SEO-01"
+        },
+        {
+          "id": "SEO-03"
+        },
+        {
+          "id": "SEO-05"
+        },
+        {
+          "id": "SEO-07"
+        },
+        {
+          "id": "SEC-01"
+        },
+        {
+          "id": "SEC-03"
+        },
+        {
+          "id": "SEC-04"
+        },
+        {
+          "id": "SEC-05"
+        },
+        {
+          "id": "STR-01"
+        },
+        {
+          "id": "STR-03"
+        },
+        {
+          "id": "AIC-01"
+        },
+        {
+          "id": "AIC-02"
+        },
+        {
+          "id": "AIA-01"
+        },
+        {
+          "id": "AIA-02"
+        },
+        {
+          "id": "AIS-01"
+        },
+        {
+          "id": "AIS-04"
+        },
+        {
+          "id": "AIS-06"
+        },
+        {
+          "id": "AIR-01"
+        },
+        {
+          "id": "AIR-07"
+        }
+      ],
+      "mcp": "not_detected",
+      "webmcp": false,
+      "expected": {
+        "seo": 55,
+        "security": 15,
+        "ai_readiness": 59,
+        "structure": 65,
+        "performance": 100,
+        "overall": 57,
+        "grade": "F"
+      }
+    },
+    {
+      "name": "spa-shell",
+      "about": "A JavaScript app shell whose server returns the shell for every path. The side files count as missing.",
+      "input": {
+        "url": "https://example.com",
+        "response_headers": {
+          "strict-transport-security": "max-age=31536000",
+          "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
+          "x-content-type-options": "nosniff"
+        },
+        "html": "<!DOCTYPE html><html><head><title>App</title></head><body><div id=\"root\"></div></body></html>",
+        "files": {
+          "/llms.txt": {
+            "contentType": "text/html",
+            "body": "<!DOCTYPE html><html><head><title>App</title></head><body><div id=\"root\"></div></body></html>"
+          },
+          "/robots.txt": {
+            "contentType": "text/html",
+            "body": "<!DOCTYPE html><html><head><title>App</title></head><body><div id=\"root\"></div></body></html>"
+          },
+          "/.well-known/mcp": {
+            "contentType": "text/html",
+            "body": "<!DOCTYPE html><html><head><title>App</title></head><body><div id=\"root\"></div></body></html>"
+          },
+          "/.well-known/webmcp": {
+            "contentType": "text/html",
+            "body": "<!DOCTYPE html><html><head><title>App</title></head><body><div id=\"root\"></div></body></html>"
+          }
+        }
+      },
+      "rules_applied": [
+        {
+          "id": "SEO-02"
+        },
+        {
+          "id": "SEO-03"
+        },
+        {
+          "id": "SEO-05"
+        },
+        {
+          "id": "SEO-07"
+        },
+        {
+          "id": "STR-01"
+        },
+        {
+          "id": "STR-03"
+        },
+        {
+          "id": "AIC-01"
+        },
+        {
+          "id": "AIC-02"
+        },
+        {
+          "id": "AIA-01"
+        },
+        {
+          "id": "AIA-02"
+        },
+        {
+          "id": "AIS-01"
+        },
+        {
+          "id": "AIS-04"
+        },
+        {
+          "id": "AIS-06"
+        },
+        {
+          "id": "AIR-01"
+        },
+        {
+          "id": "AIR-07"
+        }
+      ],
+      "mcp": "not_detected",
+      "webmcp": false,
+      "expected": {
+        "seo": 65,
+        "security": 100,
+        "ai_readiness": 59,
+        "structure": 65,
+        "performance": 100,
+        "overall": 76,
+        "grade": "C"
+      }
+    },
+    {
+      "name": "training-crawler-blocked",
+      "about": "Blocks one model-training crawler and allows the rest (KI-01).",
+      "input": {
+        "url": "https://example.com",
+        "response_headers": {
+          "strict-transport-security": "max-age=31536000",
+          "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
+          "x-content-type-options": "nosniff"
+        },
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"i\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example\"}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "files": {
+          "/llms.txt": {
+            "contentType": "text/plain",
+            "body": "# Example\n\n> A sample site used to test the grading rules.\n\nhttps://example.com/about\n"
+          },
+          "/robots.txt": {
+            "contentType": "text/plain",
+            "body": "User-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n"
+          }
+        }
+      },
+      "rules_applied": [
+        {
+          "id": "AIR-04"
+        },
+        {
+          "id": "AIR-05"
+        }
+      ],
+      "mcp": "not_detected",
+      "webmcp": false,
+      "expected": {
+        "seo": 100,
+        "security": 100,
+        "ai_readiness": 97,
+        "structure": 100,
+        "performance": 100,
+        "overall": 99,
+        "grade": "A"
+      }
+    },
+    {
+      "name": "mcp-incomplete",
+      "about": "An MCP file without tools scores lower than no MCP file (KI-04).",
+      "input": {
+        "url": "https://example.com",
+        "response_headers": {
+          "strict-transport-security": "max-age=31536000",
+          "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
+          "x-content-type-options": "nosniff"
+        },
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"i\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example\"}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "files": {
+          "/llms.txt": {
+            "contentType": "text/plain",
+            "body": "# Example\n\n> A sample site used to test the grading rules.\n\nhttps://example.com/about\n"
+          },
+          "/robots.txt": {
+            "contentType": "text/plain",
+            "body": "User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n"
+          },
+          "/.well-known/mcp": {
+            "contentType": "application/json",
+            "body": "{\"name\":\"example\"}"
+          }
+        }
+      },
+      "rules_applied": [
+        {
+          "id": "AIR-04"
+        }
+      ],
+      "mcp": "incomplete",
+      "webmcp": false,
+      "expected": {
+        "seo": 100,
+        "security": 100,
+        "ai_readiness": 92,
+        "structure": 100,
+        "performance": 100,
+        "overall": 98,
+        "grade": "A"
+      }
+    },
+    {
+      "name": "mcp-invalid-json",
+      "about": "An MCP file that is not valid JSON.",
+      "input": {
+        "url": "https://example.com",
+        "response_headers": {
+          "strict-transport-security": "max-age=31536000",
+          "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
+          "x-content-type-options": "nosniff"
+        },
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"i\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example\"}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "files": {
+          "/llms.txt": {
+            "contentType": "text/plain",
+            "body": "# Example\n\n> A sample site used to test the grading rules.\n\nhttps://example.com/about\n"
+          },
+          "/robots.txt": {
+            "contentType": "text/plain",
+            "body": "User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n"
+          },
+          "/.well-known/mcp": {
+            "contentType": "application/json",
+            "body": "not json"
+          }
+        }
+      },
+      "rules_applied": [
+        {
+          "id": "AIR-04"
+        }
+      ],
+      "mcp": "invalid_json",
+      "webmcp": false,
+      "expected": {
+        "seo": 100,
+        "security": 100,
+        "ai_readiness": 88,
+        "structure": 100,
+        "performance": 100,
+        "overall": 97,
+        "grade": "A"
+      }
+    },
+    {
+      "name": "mcp-and-webmcp",
+      "about": "Valid MCP file and a WebMCP tool, with no llms.txt.",
+      "input": {
+        "url": "https://example.com",
+        "response_headers": {
+          "strict-transport-security": "max-age=31536000",
+          "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
+          "x-content-type-options": "nosniff"
+        },
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"i\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example\"}</script><script>navigator.modelContext.registerTool({name:\"search\"})</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "files": {
+          "/robots.txt": {
+            "contentType": "text/plain",
+            "body": "User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n"
+          },
+          "/.well-known/mcp": {
+            "contentType": "application/json",
+            "body": "{\"name\":\"example\",\"tools\":[{\"name\":\"search\"}]}"
+          }
+        }
+      },
+      "rules_applied": [
+        {
+          "id": "AIR-01"
+        },
+        {
+          "id": "AIR-08"
+        }
+      ],
+      "mcp": "valid",
+      "webmcp": true,
+      "expected": {
+        "seo": 100,
+        "security": 100,
+        "ai_readiness": 98,
+        "structure": 100,
+        "performance": 100,
+        "overall": 100,
+        "grade": "A"
+      }
+    },
+    {
+      "name": "mixed-content",
+      "about": "Common content and markup problems, including an empty alt (KI-02).",
+      "input": {
+        "url": "https://example.com",
+        "response_headers": {
+          "strict-transport-security": "max-age=31536000",
+          "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
+          "x-content-type-options": "nosniff"
+        },
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Short title</title><meta name=\"description\" content=\"Too short.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"P\"}</script><script type=\"application/ld+json\">{bad}</script><script src=\"/a.js\"></script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>One</h1><h1>Two</h1><h3>Skipped</h3><img src=\"a.png\"><img src=\"b.png\" alt=\"\"><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "files": {
+          "/llms.txt": {
+            "contentType": "text/plain",
+            "body": "Just some words."
+          },
+          "/robots.txt": {
+            "contentType": "text/plain",
+            "body": "User-agent: *\nAllow: /\n"
+          }
+        }
+      },
+      "rules_applied": [
+        {
+          "id": "SEO-02"
+        },
+        {
+          "id": "SEO-04"
+        },
+        {
+          "id": "SEO-06"
+        },
+        {
+          "id": "STR-02"
+        },
+        {
+          "id": "STR-05",
+          "count": 2
+        },
+        {
+          "id": "PRF-04"
+        },
+        {
+          "id": "AIA-03"
+        },
+        {
+          "id": "AIS-02"
+        },
+        {
+          "id": "AIS-03"
+        },
+        {
+          "id": "AIS-05"
+        },
+        {
+          "id": "AIS-06"
+        },
+        {
+          "id": "AIR-02"
+        },
+        {
+          "id": "AIR-03"
+        },
+        {
+          "id": "AIR-06"
+        }
+      ],
+      "mcp": "not_detected",
+      "webmcp": false,
+      "expected": {
+        "seo": 85,
+        "security": 100,
+        "ai_readiness": 83,
+        "structure": 84,
+        "performance": 90,
+        "overall": 88,
+        "grade": "B"
+      }
+    },
+    {
+      "name": "medium-html-no-main",
+      "about": "HTML between 200 and 500 KB, no <main>, many inline blocks.",
+      "input": {
+        "url": "https://example.com",
+        "response_headers": {
+          "strict-transport-security": "max-age=31536000",
+          "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
+          "x-content-type-options": "nosniff"
+        },
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"i\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example\"}</script><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><div id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></div><footer>Contact</footer></body></html>",
+        "pad_html_to_kb": 300,
+        "files": {
+          "/llms.txt": {
+            "contentType": "text/plain",
+            "body": "# Example\n\n> A sample site used to test the grading rules.\n\nhttps://example.com/about\n"
+          },
+          "/robots.txt": {
+            "contentType": "text/plain",
+            "body": "User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n"
+          }
+        }
+      },
+      "rules_applied": [
+        {
+          "id": "STR-04"
+        },
+        {
+          "id": "PRF-02"
+        },
+        {
+          "id": "PRF-03"
+        },
+        {
+          "id": "AIR-04"
+        }
+      ],
+      "mcp": "not_detected",
+      "webmcp": false,
+      "expected": {
+        "seo": 100,
+        "security": 100,
+        "ai_readiness": 100,
+        "structure": 90,
+        "performance": 80,
+        "overall": 95,
+        "grade": "A"
+      }
+    },
+    {
+      "name": "large-html",
+      "about": "HTML over 500 KB.",
+      "input": {
+        "url": "https://example.com",
+        "response_headers": {
+          "strict-transport-security": "max-age=31536000",
+          "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
+          "x-content-type-options": "nosniff"
+        },
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"i\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example\"}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "pad_html_to_kb": 600,
+        "files": {
+          "/llms.txt": {
+            "contentType": "text/plain",
+            "body": "# Example\n\n> A sample site used to test the grading rules.\n\nhttps://example.com/about\n"
+          },
+          "/robots.txt": {
+            "contentType": "text/plain",
+            "body": "User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n"
+          }
+        }
+      },
+      "rules_applied": [
+        {
+          "id": "PRF-01"
+        },
+        {
+          "id": "AIR-04"
+        }
+      ],
+      "mcp": "not_detected",
+      "webmcp": false,
+      "expected": {
+        "seo": 100,
+        "security": 100,
+        "ai_readiness": 100,
+        "structure": 100,
+        "performance": 80,
+        "overall": 97,
+        "grade": "A"
+      }
+    },
+    {
+      "name": "redirected-host",
+      "about": "The submitted host redirects everything to www. Side files are read from the submitted host without following redirects (KI-03).",
+      "input": {
+        "url": "https://example.com",
+        "response_headers": {
+          "strict-transport-security": "max-age=31536000",
+          "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
+          "x-content-type-options": "nosniff"
+        },
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"i\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example\"}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "files": {
+          "/llms.txt": {
+            "status": 301,
+            "body": ""
+          },
+          "/robots.txt": {
+            "status": 301,
+            "body": ""
+          }
+        }
+      },
+      "rules_applied": [
+        {
+          "id": "AIR-01"
+        },
+        {
+          "id": "AIR-07"
+        }
+      ],
+      "mcp": "not_detected",
+      "webmcp": false,
+      "expected": {
+        "seo": 100,
+        "security": 100,
+        "ai_readiness": 92,
+        "structure": 100,
+        "performance": 100,
+        "overall": 98,
+        "grade": "A"
+      }
+    }
+  ]
+}
