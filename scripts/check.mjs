@@ -1,6 +1,7 @@
-// Checks that STANDARD.md, rules.json and tests/vectors.json agree.
+// Checks that STANDARD.md, rules.json, RUBRIC.md and tests/vectors.json agree.
 // Run: node scripts/check.mjs (Node 18 or later, no dependencies)
 import { readFileSync } from "node:fs";
+import { renderRubric } from "./rubric.mjs";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const spec = JSON.parse(read("rules.json"));
@@ -72,6 +73,15 @@ for (const v of vectors) {
   }
 }
 for (const id of rules.keys()) check(used.has(id), `${id} is not used by any test vector`);
+
+// Every rule that takes points has an effort label; bonuses don't
+for (const r of spec.rules) {
+  if (r.points < 0) check(["small", "medium", "large"].includes(r.effort), `${r.id}: effort must be small, medium or large`);
+  else check(r.effort === undefined, `${r.id}: a bonus rule has no effort`);
+}
+
+// RUBRIC.md is built from rules.json
+check(read("RUBRIC.md") === renderRubric(spec), "RUBRIC.md is out of date: run node scripts/rubric.mjs");
 
 if (errors.length) {
   console.error(errors.join("\n"));

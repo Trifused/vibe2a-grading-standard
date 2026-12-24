@@ -72,8 +72,9 @@ How many of the 20 sites each scoring issue touches:
 
 ## Run it
 
-You need Node 22.21 or later and a TriFused-AI checkout with its dependencies
-installed. The first command makes a few requests to each site.
+Scoring the pages needs the Vibe2A scoring code, which isn't public, so TriFused
+runs this step for each release. You need Node 22.21 or later and a TriFused-AI
+checkout with its dependencies installed. The first command makes a few requests to each site.
 
 ```bash
 node scripts/capture-reference.mjs

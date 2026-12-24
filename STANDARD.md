@@ -88,6 +88,11 @@ The word in brackets after each basis says how strong it is:
 criterion is met. The point values are always Vibe2A's own judgment. None of the
 sources assigns points.
 
+[`RUBRIC.md`](RUBRIC.md) puts every rule in one table, with what each is worth in
+the overall score. Each rule that takes points also has a fixed **effort** label
+(small, medium or large) in `rules.json`. Vibe2A reports use it to suggest which
+issues to fix first. It doesn't affect scores.
+
 ## 4. SEO
 
 | Rule | Check | Points | Basis |
@@ -312,7 +317,8 @@ Versions use `MAJOR.MINOR.PATCH`.
 ## 12. Checking a score yourself
 
 - [`rules.json`](rules.json) has every rule, weight and point value in
-  machine-readable form.
+  machine-readable form. [`RUBRIC.md`](RUBRIC.md) shows the same rules as one
+  table.
 - [`tests/vectors.json`](tests/vectors.json) has sample pages with the exact
   scores the Vibe2A code gives them. Use them to test your own implementation.
 - When you quote a score, include the grading version, the exact URL submitted

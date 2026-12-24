@@ -2,6 +2,17 @@
 
 Versions follow [section 11 of the standard](STANDARD.md#11-versions-and-changes).
 
+## 1.1.0, documentation update (2026-12-24)
+
+- Added [`RUBRIC.md`](RUBRIC.md): every rule in one table, with what it's worth in
+  the overall score. Built from `rules.json` by `scripts/rubric.mjs`, and
+  `scripts/check.mjs` fails if it's out of date.
+- Added an `effort` label (small, medium or large) to each rule that takes
+  points. Vibe2A reports use it, with each issue's exact `pointsRecoverable`, to
+  order a "Fix these first" list.
+
+**Score impact:** none. The grading version stays 1.1.0.
+
 ## 1.1.0 (2026-12-22)
 
 - **KI-02:** `alt=""` on a decorative image no longer loses points in STR-05.

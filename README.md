@@ -21,6 +21,8 @@ claim, a security audit, a speed test or legal advice.
 - [`STANDARD.md`](STANDARD.md): the full method, with
   [known issues](STANDARD.md#10-known-issues)
 - [`rules.json`](rules.json): the same rules for software to read
+- [`RUBRIC.md`](RUBRIC.md): every rule in one table, with what it's worth overall
+  and the effort to fix it
 - [`tests/vectors.json`](tests/vectors.json): sample pages and their exact scores
 - [`reference/`](reference/README.md): 20 real websites and their scores
 - [`CHANGELOG.md`](CHANGELOG.md): what changed and how scores were affected
@@ -32,16 +34,26 @@ claim, a security audit, a speed test or legal advice.
 npx vibe2a grade example.com
 ```
 
-You can also use [vibe2a.com](https://vibe2a.com). The scoring code itself is in
-[TriFused-AI](https://github.com/Trifused/TriFused-AI).
+You can also use [vibe2a.com](https://vibe2a.com), the
+[GitHub Action and CLI](https://github.com/Trifused/vibe2a), or the plugins for
+[Claude Code](https://github.com/Trifused/vibe2a-claude) and
+[OpenAI Codex](https://github.com/Trifused/vibe2a-codex). The scoring code isn't
+public; the [test vectors](tests/vectors.json) come from it, and its own tests
+check it against them.
 
 ## Check this repository
 
-This confirms that the document, the rules and the sample scores agree. It needs
+This confirms that the document, the rules, the rubric and the sample scores agree. It needs
 Node 18 or later and has no dependencies.
 
 ```bash
 node scripts/check.mjs
+```
+
+After changing `rules.json`, rebuild the rubric:
+
+```bash
+node scripts/rubric.mjs
 ```
 
 ## License
