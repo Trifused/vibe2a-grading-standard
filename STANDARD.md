@@ -372,6 +372,30 @@ are in [`schema/examples/`](schema/examples/).
   JavaScript-rendered copy, which only runs where rendering is available; the
   public API reads raw HTML only (KI-09), so they don't normally appear.
 
+### 12.2 Brand Readiness Score
+
+The [Vibe2A Brand Readiness Check](https://vibe2a.com/brand) (`GET /api/v1/brand`)
+gives a separate 0–100 score for the brand signals one page declares. It isn't
+part of the overall score above. Version 1.0:
+
+| Check | Points | Passes when | Related rule |
+|---|---|---|---|
+| Page title | 10 | The page has a title | SEO-01 |
+| Brand name in the title | 10 | A declared brand name appears in the title | SEO-10 |
+| Meta description | 10 | The page has one | SEO-03 |
+| Site icon | 10 | SEO-08 doesn't apply | SEO-08 |
+| Site name declared | 15 | There's an `og:site_name` or a `WebSite` name | SEO-09 |
+| Site names agree | 5 | A site name exists and SEO-11 doesn't apply | SEO-11 |
+| Organization or `WebSite` structured data | 10 | Either is in valid JSON-LD | AIS-03 |
+| Logo in structured data | 10 | An organization has a `logo` | AIS-07 |
+| Profile links | 5 | An organization has `sameAs` | AIS-08 |
+| Share preview tags | 10 | `og:title`, `og:description` and `og:image` are all present | AIS-05 |
+| Share image with a full URL | 5 | `og:image` is an absolute `http(s)` URL | AIS-09 |
+
+Unlike the rules, a check that has nothing to look at fails: a page with no
+organization fails the logo check, because the signal is missing. The letter
+grade uses the scale in section 3.
+
 ## 13. References
 
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/) and [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/)
