@@ -2,6 +2,39 @@
 
 Versions follow [section 11 of the standard](STANDARD.md#11-versions-and-changes).
 
+## 1.2.0, brand signals (draft, 2026-12-25)
+
+Seven new checks that a page says which site and organization it belongs to,
+in the places search engines, AI tools and social sites read. They check that
+the signals exist and agree; they don't judge the brand.
+
+| Rule | Check | Points |
+|---|---|---|
+| SEO-08 | No site icon: no icon link, and `/favicon.ico` is missing | −5 SEO |
+| SEO-09 | No site name: no `og:site_name` and no `WebSite` name in JSON-LD | −5 SEO |
+| SEO-10 | A brand name is declared, but the title contains none of them | −3 SEO |
+| SEO-11 | `og:site_name` and the `WebSite` name disagree | −2 SEO |
+| AIS-07 | An organization in JSON-LD has no `logo` | −5 structured data |
+| AIS-08 | An organization in JSON-LD has no `sameAs` | −3 structured data |
+| AIS-09 | `og:image` isn't an absolute URL | −5 structured data |
+
+`/favicon.ico` is now requested from the submitted host, but only when the page
+links no icon. An empty `data:,` icon link doesn't count as an icon.
+
+Three test vectors were added (`brand-signals-missing`, `brand-names-disagree`,
+`favicon-file-only`), and the existing ones that pass every check got a site
+icon, a site name, an organization logo and `sameAs`, and an absolute
+`og:image`. The example response was regraded (example.com: 63 → 61, D).
+
+**Score impact on the test vectors:** `bare-https` 61 → 59 (D to F),
+`bare-http` 57 → 55, `spa-shell` 76 → 74, `inline-script-only` 78 → 76,
+`mixed-content` 89 → 88. A page can lose at most 15 SEO points (3 overall) and
+13 structured data points (about 1 overall without MCP).
+
+**Before release:** re-score the [20 reference sites](reference/README.md) with
+this version and publish the changes here. TriFused approves the release
+(section 11).
+
 ## 1.1.0, API response schema (2026-12-25)
 
 - Added [`schema/grade-response.schema.json`](schema/grade-response.schema.json),

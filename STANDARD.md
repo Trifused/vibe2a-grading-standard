@@ -1,7 +1,7 @@
 # Vibe2A Website Grading Standard
 
 **Status:** Public draft, open for comment  
-**Grading version:** 1.1.0  
+**Grading version:** 1.2.0  
 **Maintainer:** TriFused
 
 This document explains how [Vibe2A](https://vibe2a.com) turns one public web
@@ -37,7 +37,8 @@ rule says which of these it rests on.
    Security checks read the final response's headers.
 5. `/robots.txt`, `/llms.txt`, `/.well-known/mcp` and `/.well-known/webmcp` are
    requested from the **submitted** host, with a 5-second limit each. Redirects
-   aren't followed for these files (KI-03).
+   aren't followed for these files (KI-03). `/favicon.ico` is requested the
+   same way, but only when the page links no icon (SEO-08).
 6. If one of these files comes back as an HTML page, it counts as missing. Many
    single-page apps return their HTML shell for every path.
 
@@ -104,8 +105,29 @@ issues to fix first. It doesn't affect scores.
 | SEO-05 | The page has no `<h1>` | −10 | Common practice (convention) |
 | SEO-06 | The page has more than one `<h1>` | −5 | Common practice; HTML allows it (convention) |
 | SEO-07 | There is no `<link rel="canonical">` with an `href` | −5 | RFC 6596; Google Search guidance (guidance) |
+| SEO-08 | No `<link>` with `rel` `icon` or `apple-touch-icon` has an `href`, and `/favicon.ico` returns an error or an HTML page | −5 | Google Search Central: favicons in search results (guidance) |
+| SEO-09 | There is no `og:site_name` and no `name` on a `WebSite` in JSON-LD | −5 | Google Search Central: site names (guidance) |
+| SEO-10 | A brand name is declared, but none of the declared names appears in the title | −3 | Common practice (convention) |
+| SEO-11 | `og:site_name` matches neither the `name` nor an `alternateName` of the `WebSite` in JSON-LD | −2 | Google Search Central: site names (guidance) |
 
 The title is measured after trimming spaces at both ends.
+
+**Brand signals (SEO-08 to SEO-11, added in 1.2.0).** These check that a page
+says which site it belongs to, in the places search engines, AI tools and social
+sites read. They check that the signals exist and agree. They don't judge the
+brand itself.
+
+- SEO-08: `rel="shortcut icon"` counts, because its `rel` contains `icon`. If
+  the request for `/favicon.ico` fails completely, for example by timing out, no
+  points are lost.
+- Declared brand names are `og:site_name`, the `name` and `alternateName` of
+  every `WebSite`, and the `name` of every organization (the AIS-03 types) in
+  valid JSON-LD.
+- Names are compared ignoring case and repeated spaces, after Unicode NFKC
+  normalization. SEO-10 passes if any declared name appears anywhere in the
+  title. It doesn't apply when the title is missing (SEO-01 covers that).
+- SEO-11 applies only when both `og:site_name` and a `WebSite` name exist. Put
+  other forms of the name in `alternateName`.
 
 ## 5. Security
 
@@ -195,10 +217,17 @@ Agent access score:
 | AIS-04 | None of `og:title`, `og:description`, `og:image`, `og:type` is present | −20 | Open Graph protocol (guidance) |
 | AIS-05 | One to three of those four Open Graph tags are present | −10 | Open Graph protocol (guidance) |
 | AIS-06 | There is no `twitter:card` tag | −5 | X (Twitter) Cards (convention) |
+| AIS-07 | An organization is in JSON-LD, but none has a `logo` | −5 | Google Search Central: Organization structured data (guidance) |
+| AIS-08 | An organization is in JSON-LD, but none has `sameAs` | −3 | Google Search Central: Organization structured data (guidance) |
+| AIS-09 | `og:image` is present but isn't an absolute `http(s)` URL | −5 | Open Graph protocol (guidance) |
 
 For AIS-03, the types that count are `WebSite`, `Organization`,
 `LocalBusiness`, `Corporation`, `NGO`, `EducationalOrganization` and
 `GovernmentOrganization`, at any depth. Other subtypes aren't recognized.
+
+AIS-07 to AIS-09 are brand signals, added in 1.2.0. AIS-07 and AIS-08 look at
+the same organization types as AIS-03 and pass if any one organization has the
+property. They don't apply when the page has no organization in JSON-LD.
 
 ### 8.3 Crawlability
 
@@ -276,7 +305,7 @@ rounded to **61, grade D**. That is too generous for an almost empty page
 
 ## 10. Known issues
 
-These are real behaviors of version 1.1.0. Fixing most of them would
+These are real behaviors of version 1.2.0. Fixing most of them would
 change scores, so each fix needs a new version (section 11).
 
 | ID | Issue | Effect | Status |
@@ -350,7 +379,7 @@ are in [`schema/examples/`](schema/examples/).
 - [Content Security Policy Level 3](https://www.w3.org/TR/CSP3/)
 - [OWASP Secure Headers Project](https://owasp.org/www-project-secure-headers/)
 - [RFC 6797: HSTS](https://www.rfc-editor.org/rfc/rfc6797), [RFC 7034: X-Frame-Options](https://www.rfc-editor.org/rfc/rfc7034), [RFC 6596: canonical links](https://www.rfc-editor.org/rfc/rfc6596), [RFC 9309: robots.txt](https://www.rfc-editor.org/rfc/rfc9309)
-- [Google Search Essentials](https://developers.google.com/search/docs/essentials)
+- [Google Search Essentials](https://developers.google.com/search/docs/essentials), [favicons in search results](https://developers.google.com/search/docs/appearance/favicon-in-search), [site names](https://developers.google.com/search/docs/appearance/site-names) and [Organization structured data](https://developers.google.com/search/docs/appearance/structured-data/organization)
 - [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview)
 - [schema.org](https://schema.org/) and [JSON-LD 1.1](https://www.w3.org/TR/json-ld11/)
 - [Open Graph protocol](https://ogp.me/) and [sitemaps.org](https://www.sitemaps.org/)

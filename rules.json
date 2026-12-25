@@ -1,7 +1,7 @@
 {
   "name": "Vibe2A Website Grading Standard",
   "status": "public-draft",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "url_note": "STANDARD.md is the explanation; this file holds the values.",
   "effort_note": "effort is a fixed planning label for fixing a failed rule. Reports use it to order \"Fix these first\" (small 1, medium 2, large 4). It doesn't affect scores.",
   "grade_scale": [
@@ -181,6 +181,42 @@
       "points": -5,
       "effort": "small",
       "basis": "RFC 6596; Google Search guidance",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "SEO-08",
+      "category": "seo",
+      "check": "No `<link>` with `rel` `icon` or `apple-touch-icon` has an `href`, and `/favicon.ico` returns an error or an HTML page",
+      "points": -5,
+      "effort": "small",
+      "basis": "Google Search Central: favicons in search results",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "SEO-09",
+      "category": "seo",
+      "check": "There is no `og:site_name` and no `name` on a `WebSite` in JSON-LD",
+      "points": -5,
+      "effort": "small",
+      "basis": "Google Search Central: site names",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "SEO-10",
+      "category": "seo",
+      "check": "A brand name is declared, but none of the declared names appears in the title",
+      "points": -3,
+      "effort": "small",
+      "basis": "Common practice",
+      "basis_type": "convention"
+    },
+    {
+      "id": "SEO-11",
+      "category": "seo",
+      "check": "`og:site_name` matches neither the `name` nor an `alternateName` of the `WebSite` in JSON-LD",
+      "points": -2,
+      "effort": "small",
+      "basis": "Google Search Central: site names",
       "basis_type": "guidance"
     },
     {
@@ -424,6 +460,36 @@
       "effort": "small",
       "basis": "X (Twitter) Cards",
       "basis_type": "convention"
+    },
+    {
+      "id": "AIS-07",
+      "category": "ai_readiness",
+      "part": "structured_data",
+      "check": "An organization is in JSON-LD, but none has a `logo`",
+      "points": -5,
+      "effort": "small",
+      "basis": "Google Search Central: Organization structured data",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "AIS-08",
+      "category": "ai_readiness",
+      "part": "structured_data",
+      "check": "An organization is in JSON-LD, but none has `sameAs`",
+      "points": -3,
+      "effort": "small",
+      "basis": "Google Search Central: Organization structured data",
+      "basis_type": "guidance"
+    },
+    {
+      "id": "AIS-09",
+      "category": "ai_readiness",
+      "part": "structured_data",
+      "check": "`og:image` is present but isn't an absolute `http(s)` URL",
+      "points": -5,
+      "effort": "small",
+      "basis": "Open Graph protocol",
+      "basis_type": "guidance"
     },
     {
       "id": "AIR-01",

@@ -2,13 +2,13 @@
     "success": true,
     "url": "https://example.com",
     "grade": "D",
-    "overallScore": 63,
+    "overallScore": 61,
     "cached": false,
-    "scannedAt": "2026-12-25T01:00:43.141Z",
-    "scanDurationMs": 199,
+    "scannedAt": "2026-12-25T22:20:57.533Z",
+    "scanDurationMs": 539,
     "reportUrl": "https://vibe2a.com/report/142e11ad3c070d3b",
     "categoryScores": {
-        "seo": 65,
+        "seo": 55,
         "security": 35,
         "performance": 100,
         "aiReadiness": 59,
@@ -16,9 +16,9 @@
     },
     "summary": {
         "passed": 5,
-        "totalIssues": 21,
+        "totalIssues": 23,
         "critical": 5,
-        "important": 12,
+        "important": 14,
         "optional": 4
     },
     "issues": [
@@ -84,13 +84,13 @@
             "effort": "small"
         },
         {
-            "id": "seo-title-length-is-14-characters-recommended-50-60",
+            "id": "seo-title-length-is-14-characters-keep-it-between-30-and-70",
             "category": "seo",
             "severity": "important",
-            "description": "Title length is 14 characters (recommended: 50-60)",
+            "description": "Title length is 14 characters (keep it between 30 and 70)",
             "impact": "Titles that are too short or too long may be truncated in search results",
             "affectedPage": "https://example.com",
-            "suggestedFix": "Adjust your title to be between 50-60 characters for optimal display",
+            "suggestedFix": "Adjust your title to 30-70 characters; around 50-60 usually shows in full in search results",
             "ruleId": "SEO-02",
             "pointsRecoverable": 1,
             "effort": "small"
@@ -104,6 +104,32 @@
             "affectedPage": "https://example.com",
             "suggestedFix": "Add a <link rel=\"canonical\" href=\"your-url\"> tag",
             "ruleId": "SEO-07",
+            "pointsRecoverable": 1,
+            "effort": "small"
+        },
+        {
+            "id": "seo-no-site-icon-favicon",
+            "category": "seo",
+            "severity": "important",
+            "description": "No site icon (favicon)",
+            "impact": "Search results, browser tabs and bookmarks show a blank icon instead of your brand",
+            "affectedPage": "https://example.com",
+            "suggestedFix": "Add <link rel=\"icon\" href=\"/favicon.svg\"> (or serve /favicon.ico) using your logo",
+            "codeExample": "<link rel=\"icon\" href=\"/favicon.svg\" type=\"image/svg+xml\">\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\">",
+            "ruleId": "SEO-08",
+            "pointsRecoverable": 1,
+            "effort": "small"
+        },
+        {
+            "id": "seo-no-site-name-declared-og-site-name-or-website-structured-dat",
+            "category": "seo",
+            "severity": "important",
+            "description": "No site name declared (og:site_name or WebSite structured data)",
+            "impact": "Search engines and AI tools have to guess your site's name from the title or the domain",
+            "affectedPage": "https://example.com",
+            "suggestedFix": "Add <meta property=\"og:site_name\" content=\"Your Brand\"> and a WebSite JSON-LD block with the same name",
+            "codeExample": "<meta property=\"og:site_name\" content=\"Your Brand\">\n<script type=\"application/ld+json\">\n{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Your Brand\",\"url\":\"https://example.com/\"}\n</script>",
+            "ruleId": "SEO-09",
             "pointsRecoverable": 1,
             "effort": "small"
         },
@@ -281,9 +307,9 @@
         }
     ],
     "fixFirst": {
-        "currentScore": 63,
+        "currentScore": 61,
         "currentGrade": "D",
-        "projectedScore": 72,
+        "projectedScore": 70,
         "projectedGrade": "C",
         "issueIds": [
             "seo-missing-meta-description",
@@ -292,7 +318,7 @@
         ],
         "note": "Projected Vibe2A score under the public grading rules, not a search ranking prediction."
     },
-    "gradingVersion": "1.1.0",
+    "gradingVersion": "1.2.0",
     "scope": [
         "Accessibility results are automated WCAG 2.2 AA checks, not a WCAG conformance claim.",
         "Security results cover what is visible from outside (HTTPS and security headers), not an OWASP ASVS level.",

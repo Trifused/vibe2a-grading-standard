@@ -1,6 +1,6 @@
 # Vibe2A grading rubric
 
-Every rule in grading version 1.1.0 in one table. This file is built from
+Every rule in grading version 1.2.0 in one table. This file is built from
 [`rules.json`](rules.json) by `scripts/rubric.mjs`; don't edit it by hand. The full
 method, with examples and known issues, is in [`STANDARD.md`](STANDARD.md).
 
@@ -34,6 +34,10 @@ method, with examples and known issues, is in [`STANDARD.md`](STANDARD.md).
 | SEO-05 | The page has no `<h1>` | −10 | −2.0 | small | Common practice · *convention* |
 | SEO-06 | The page has more than one `<h1>` | −5 | −1.0 | small | Common practice; HTML allows it · *convention* |
 | SEO-07 | There is no `<link rel="canonical">` with an `href` | −5 | −1.0 | small | RFC 6596; Google Search guidance · *guidance* |
+| SEO-08 | No `<link>` with `rel` `icon` or `apple-touch-icon` has an `href`, and `/favicon.ico` returns an error or an HTML page | −5 | −1.0 | small | Google Search Central: favicons in search results · *guidance* |
+| SEO-09 | There is no `og:site_name` and no `name` on a `WebSite` in JSON-LD | −5 | −1.0 | small | Google Search Central: site names · *guidance* |
+| SEO-10 | A brand name is declared, but none of the declared names appears in the title | −3 | −0.6 | small | Common practice · *convention* |
+| SEO-11 | `og:site_name` matches neither the `name` nor an `alternateName` of the `WebSite` in JSON-LD | −2 | −0.4 | small | Google Search Central: site names · *guidance* |
 
 Details: [STANDARD.md](STANDARD.md#4-seo).
 
@@ -101,6 +105,9 @@ Details: [STANDARD.md](STANDARD.md#81-content).
 | AIS-04 | None of `og:title`, `og:description`, `og:image`, `og:type` is present | −20 | −1.6 | small | Open Graph protocol · *guidance* |
 | AIS-05 | One to three of those four Open Graph tags are present | −10 | −0.8 | small | Open Graph protocol · *guidance* |
 | AIS-06 | There is no `twitter:card` tag | −5 | −0.4 | small | X (Twitter) Cards · *convention* |
+| AIS-07 | An organization is in JSON-LD, but none has a `logo` | −5 | −0.4 | small | Google Search Central: Organization structured data · *guidance* |
+| AIS-08 | An organization is in JSON-LD, but none has `sameAs` | −3 | −0.2 | small | Google Search Central: Organization structured data · *guidance* |
+| AIS-09 | `og:image` is present but isn't an absolute `http(s)` URL | −5 | −0.4 | small | Open Graph protocol · *guidance* |
 
 Details: [STANDARD.md](STANDARD.md#82-structured-data).
 

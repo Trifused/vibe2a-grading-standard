@@ -1,5 +1,5 @@
 {
-  "grading_version": "1.1.0",
+  "grading_version": "1.2.0",
   "note": "Expected scores were produced by running the Vibe2A scoring code on these inputs. The inputs are invented pages; nothing was fetched.",
   "vectors": [
     {
@@ -12,7 +12,7 @@
           "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
           "x-content-type-options": "nosniff"
         },
-        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"i\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example\"}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:site_name\" content=\"Example Company\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"https://example.com/share.png\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example Company\",\"url\":\"https://example.com/\",\"logo\":\"https://example.com/logo.png\",\"sameAs\":[\"https://github.com/example\"]}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
         "files": {
           "/llms.txt": {
             "contentType": "text/plain",
@@ -64,6 +64,12 @@
           "id": "SEO-07"
         },
         {
+          "id": "SEO-08"
+        },
+        {
+          "id": "SEO-09"
+        },
+        {
           "id": "SEC-02"
         },
         {
@@ -112,13 +118,13 @@
       "mcp": "not_detected",
       "webmcp": false,
       "expected": {
-        "seo": 55,
+        "seo": 45,
         "security": 35,
         "ai_readiness": 59,
         "structure": 65,
         "performance": 100,
-        "overall": 61,
-        "grade": "D"
+        "overall": 59,
+        "grade": "F"
       }
     },
     {
@@ -142,6 +148,12 @@
         },
         {
           "id": "SEO-07"
+        },
+        {
+          "id": "SEO-08"
+        },
+        {
+          "id": "SEO-09"
         },
         {
           "id": "SEC-01"
@@ -192,12 +204,12 @@
       "mcp": "not_detected",
       "webmcp": false,
       "expected": {
-        "seo": 55,
+        "seo": 45,
         "security": 15,
         "ai_readiness": 59,
         "structure": 65,
         "performance": 100,
-        "overall": 57,
+        "overall": 55,
         "grade": "F"
       }
     },
@@ -245,6 +257,12 @@
           "id": "SEO-07"
         },
         {
+          "id": "SEO-08"
+        },
+        {
+          "id": "SEO-09"
+        },
+        {
           "id": "STR-01"
         },
         {
@@ -281,12 +299,12 @@
       "mcp": "not_detected",
       "webmcp": false,
       "expected": {
-        "seo": 65,
+        "seo": 55,
         "security": 100,
         "ai_readiness": 59,
         "structure": 65,
         "performance": 100,
-        "overall": 76,
+        "overall": 74,
         "grade": "C"
       }
     },
@@ -326,6 +344,12 @@
           "id": "SEO-07"
         },
         {
+          "id": "SEO-08"
+        },
+        {
+          "id": "SEO-09"
+        },
+        {
           "id": "STR-01"
         },
         {
@@ -359,12 +383,12 @@
       "mcp": "not_detected",
       "webmcp": false,
       "expected": {
-        "seo": 65,
+        "seo": 55,
         "security": 100,
         "ai_readiness": 67,
         "structure": 65,
         "performance": 100,
-        "overall": 78,
+        "overall": 76,
         "grade": "C"
       }
     },
@@ -378,7 +402,7 @@
           "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
           "x-content-type-options": "nosniff"
         },
-        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"i\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example\"}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:site_name\" content=\"Example Company\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"https://example.com/share.png\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example Company\",\"url\":\"https://example.com/\",\"logo\":\"https://example.com/logo.png\",\"sameAs\":[\"https://github.com/example\"]}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
         "files": {
           "/llms.txt": {
             "contentType": "text/plain",
@@ -420,7 +444,7 @@
           "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
           "x-content-type-options": "nosniff"
         },
-        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"i\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example\"}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:site_name\" content=\"Example Company\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"https://example.com/share.png\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example Company\",\"url\":\"https://example.com/\",\"logo\":\"https://example.com/logo.png\",\"sameAs\":[\"https://github.com/example\"]}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
         "files": {
           "/llms.txt": {
             "contentType": "text/plain",
@@ -463,7 +487,7 @@
           "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
           "x-content-type-options": "nosniff"
         },
-        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"i\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example\"}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:site_name\" content=\"Example Company\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"https://example.com/share.png\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example Company\",\"url\":\"https://example.com/\",\"logo\":\"https://example.com/logo.png\",\"sameAs\":[\"https://github.com/example\"]}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
         "files": {
           "/llms.txt": {
             "contentType": "text/plain",
@@ -506,7 +530,7 @@
           "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
           "x-content-type-options": "nosniff"
         },
-        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"i\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example\"}</script><script>navigator.modelContext.registerTool({name:\"search\"})</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:site_name\" content=\"Example Company\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"https://example.com/share.png\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example Company\",\"url\":\"https://example.com/\",\"logo\":\"https://example.com/logo.png\",\"sameAs\":[\"https://github.com/example\"]}</script><script>navigator.modelContext.registerTool({name:\"search\"})</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
         "files": {
           "/robots.txt": {
             "contentType": "text/plain",
@@ -548,7 +572,7 @@
           "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
           "x-content-type-options": "nosniff"
         },
-        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Short title</title><meta name=\"description\" content=\"Too short.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"P\"}</script><script type=\"application/ld+json\">{bad}</script><script src=\"/a.js\"></script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>One</h1><h1>Two</h1><h3>Skipped</h3><img src=\"a.png\"><img src=\"b.png\" alt=\"\"><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Short title</title><meta name=\"description\" content=\"Too short.\"><link rel=\"canonical\" href=\"https://example.com/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:site_name\" content=\"Example Company\"><meta property=\"og:title\" content=\"t\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"P\"}</script><script type=\"application/ld+json\">{bad}</script><script src=\"/a.js\"></script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>One</h1><h1>Two</h1><h3>Skipped</h3><img src=\"a.png\"><img src=\"b.png\" alt=\"\"><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
         "files": {
           "/llms.txt": {
             "contentType": "text/plain",
@@ -569,6 +593,9 @@
         },
         {
           "id": "SEO-06"
+        },
+        {
+          "id": "SEO-10"
         },
         {
           "id": "STR-02"
@@ -607,12 +634,12 @@
       "mcp": "not_detected",
       "webmcp": false,
       "expected": {
-        "seo": 85,
+        "seo": 82,
         "security": 100,
         "ai_readiness": 83,
         "structure": 87,
         "performance": 90,
-        "overall": 89,
+        "overall": 88,
         "grade": "B"
       }
     },
@@ -626,7 +653,7 @@
           "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
           "x-content-type-options": "nosniff"
         },
-        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"i\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example\"}</script><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><div id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></div><footer>Contact</footer></body></html>",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:site_name\" content=\"Example Company\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"https://example.com/share.png\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example Company\",\"url\":\"https://example.com/\",\"logo\":\"https://example.com/logo.png\",\"sameAs\":[\"https://github.com/example\"]}</script><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style><style></style></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><div id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></div><footer>Contact</footer></body></html>",
         "pad_html_to_kb": 300,
         "files": {
           "/llms.txt": {
@@ -675,7 +702,7 @@
           "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
           "x-content-type-options": "nosniff"
         },
-        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"i\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example\"}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:site_name\" content=\"Example Company\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"https://example.com/share.png\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example Company\",\"url\":\"https://example.com/\",\"logo\":\"https://example.com/logo.png\",\"sameAs\":[\"https://github.com/example\"]}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
         "pad_html_to_kb": 600,
         "files": {
           "/llms.txt": {
@@ -718,7 +745,7 @@
           "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
           "x-content-type-options": "nosniff"
         },
-        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"i\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example\"}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:site_name\" content=\"Example Company\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"https://example.com/share.png\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example Company\",\"url\":\"https://example.com/\",\"logo\":\"https://example.com/logo.png\",\"sameAs\":[\"https://github.com/example\"]}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
         "files": {
           "/llms.txt": {
             "status": 301,
@@ -747,6 +774,148 @@
         "structure": 100,
         "performance": 100,
         "overall": 98,
+        "grade": "A"
+      }
+    },
+    {
+      "name": "brand-signals-missing",
+      "about": "No icon link and no /favicon.ico, no site name, an organization without logo or sameAs, and a relative og:image.",
+      "input": {
+        "url": "https://example.com",
+        "response_headers": {
+          "strict-transport-security": "max-age=31536000",
+          "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
+          "x-content-type-options": "nosniff"
+        },
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"/share.png\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example Company\"}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "files": {
+          "/llms.txt": {
+            "contentType": "text/plain",
+            "body": "# Example\n\n> A sample site used to test the grading rules.\n\nhttps://example.com/about\n"
+          },
+          "/robots.txt": {
+            "contentType": "text/plain",
+            "body": "User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n"
+          }
+        }
+      },
+      "rules_applied": [
+        {
+          "id": "SEO-08"
+        },
+        {
+          "id": "SEO-09"
+        },
+        {
+          "id": "AIS-07"
+        },
+        {
+          "id": "AIS-08"
+        },
+        {
+          "id": "AIS-09"
+        },
+        {
+          "id": "AIR-04"
+        }
+      ],
+      "mcp": "not_detected",
+      "webmcp": false,
+      "expected": {
+        "seo": 90,
+        "security": 100,
+        "ai_readiness": 96,
+        "structure": 100,
+        "performance": 100,
+        "overall": 97,
+        "grade": "A"
+      }
+    },
+    {
+      "name": "brand-names-disagree",
+      "about": "og:site_name and the WebSite name differ, and the title contains neither.",
+      "input": {
+        "url": "https://example.com",
+        "response_headers": {
+          "strict-transport-security": "max-age=31536000",
+          "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
+          "x-content-type-options": "nosniff"
+        },
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Simple planning tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><link rel=\"icon\" href=\"/favicon.svg\"><meta property=\"og:site_name\" content=\"Example Co\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"https://example.com/share.png\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">[{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Planwell\",\"url\":\"https://example.com/\"},{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Planwell Inc.\",\"url\":\"https://example.com/\",\"logo\":\"https://example.com/logo.png\",\"sameAs\":[\"https://github.com/example\"]}]</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "files": {
+          "/llms.txt": {
+            "contentType": "text/plain",
+            "body": "# Example\n\n> A sample site used to test the grading rules.\n\nhttps://example.com/about\n"
+          },
+          "/robots.txt": {
+            "contentType": "text/plain",
+            "body": "User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n"
+          }
+        }
+      },
+      "rules_applied": [
+        {
+          "id": "SEO-10"
+        },
+        {
+          "id": "SEO-11"
+        },
+        {
+          "id": "AIR-04"
+        }
+      ],
+      "mcp": "not_detected",
+      "webmcp": false,
+      "expected": {
+        "seo": 95,
+        "security": 100,
+        "ai_readiness": 100,
+        "structure": 100,
+        "performance": 100,
+        "overall": 99,
+        "grade": "A"
+      }
+    },
+    {
+      "name": "favicon-file-only",
+      "about": "No icon link, but /favicon.ico serves an icon, so SEO-08 passes.",
+      "input": {
+        "url": "https://example.com",
+        "response_headers": {
+          "strict-transport-security": "max-age=31536000",
+          "content-security-policy": "default-src 'self'; frame-ancestors 'none'",
+          "x-content-type-options": "nosniff"
+        },
+        "html": "<!DOCTYPE html><html lang=\"en\"><head><title>Example Company: tools for small teams</title><meta name=\"description\" content=\"Example Company makes simple planning tools for small teams, with clear pricing, quick setup and support from people who answer.\"><link rel=\"canonical\" href=\"https://example.com/\"><meta property=\"og:site_name\" content=\"Example Company\"><meta property=\"og:title\" content=\"t\"><meta property=\"og:description\" content=\"d\"><meta property=\"og:image\" content=\"https://example.com/share.png\"><meta property=\"og:type\" content=\"website\"><meta name=\"twitter:card\" content=\"summary\"><script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Example Company\",\"url\":\"https://example.com/\",\"logo\":\"https://example.com/logo.png\",\"sameAs\":[\"https://github.com/example\"]}</script></head><body><a href=\"#main\">Skip to content</a><header>Example</header><nav><a href=\"/about\">About</a></nav><main id=\"main\"><h1>Example</h1><h2>Tools</h2><p>Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. Useful plain text for readers. </p></main><footer>Contact</footer></body></html>",
+        "files": {
+          "/llms.txt": {
+            "contentType": "text/plain",
+            "body": "# Example\n\n> A sample site used to test the grading rules.\n\nhttps://example.com/about\n"
+          },
+          "/robots.txt": {
+            "contentType": "text/plain",
+            "body": "User-agent: *\nAllow: /\nSitemap: https://example.com/sitemap.xml\n"
+          },
+          "/favicon.ico": {
+            "contentType": "image/x-icon",
+            "body": "\u0000\u0000\u0001\u0000"
+          }
+        }
+      },
+      "rules_applied": [
+        {
+          "id": "AIR-04"
+        }
+      ],
+      "mcp": "not_detected",
+      "webmcp": false,
+      "expected": {
+        "seo": 100,
+        "security": 100,
+        "ai_readiness": 100,
+        "structure": 100,
+        "performance": 100,
+        "overall": 100,
         "grade": "A"
       }
     }

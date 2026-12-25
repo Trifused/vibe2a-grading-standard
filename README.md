@@ -3,7 +3,7 @@
 How [Vibe2A](https://vibe2a.com) grades a web page: every check, every point and
 every known flaw.
 
-**Status:** public draft, open for comment. It describes grading version 1.1.0.
+**Status:** public draft, open for comment. It describes grading version 1.2.0.
 
 | Category | Weight | What it looks at |
 |---|---|---|
