@@ -23,6 +23,9 @@ you think was applied incorrectly. Don't include passwords, keys or private URLs
 
 - Keep `STANDARD.md`, `rules.json` and `tests/vectors.json` in step. Rebuild the
   rubric with `node scripts/rubric.mjs`, then run `node scripts/check.mjs`.
+- If the API response changes, update `schema/grade-response.schema.json` and
+  refresh the examples in `schema/examples/` from a real response. Only add
+  optional fields; anything else needs a new API major version.
 - Expected scores in `tests/vectors.json` come from the Vibe2A scoring code.
   Don't edit them by hand to make the check pass.
 - A change that affects scores needs a matching change in the scoring code, so

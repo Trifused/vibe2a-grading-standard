@@ -1,0 +1,6 @@
+{
+    "success": false,
+    "code": "INVALID_URL",
+    "error": "Invalid URL",
+    "message": "Could not parse \"not a url\" as a valid URL."
+}

@@ -1,0 +1,26 @@
+name: Check
+
+# Confirms that STANDARD.md, rules.json, RUBRIC.md, the test vectors and the
+# example API responses agree. No dependencies to install.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        node: [18, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Standard, rules, rubric, vectors and response schema agree
+        run: node scripts/check.mjs

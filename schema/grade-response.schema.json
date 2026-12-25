@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Trifused/vibe2a-grading-standard/blob/main/schema/grade-response.schema.json",
+  "title": "Vibe2A grade response",
+  "description": "Response body of POST /api/v1/grade (and GET /api/v1/grade?url=), also returned by the MCP grade_site tool. Either a report (success: true) or an error (success: false). New optional fields may be added in a MINOR version, so clients must ignore fields they don't know.",
+  "oneOf": [{ "$ref": "#/$defs/report" }, { "$ref": "#/$defs/error" }],
+  "$defs": {
+    "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "grade": { "type": "string", "enum": ["A", "B", "C", "D", "F"] },
+    "count": { "type": "integer", "minimum": 0 },
+    "report": {
+      "type": "object",
+      "required": ["success", "url", "grade", "overallScore", "cached", "scannedAt", "scanDurationMs", "reportUrl", "categoryScores", "summary", "issues", "gradingVersion", "scope", "metadata"],
+      "properties": {
+        "success": { "const": true },
+        "url": { "type": "string", "minLength": 1, "description": "The URL that was graded, after normalization." },
+        "grade": { "$ref": "#/$defs/grade" },
+        "overallScore": { "$ref": "#/$defs/score" },
+        "cached": { "type": "boolean", "description": "True when the result came from the 10-minute cache." },
+        "scannedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T", "description": "ISO 8601 time of the scan." },
+        "scanDurationMs": { "type": "integer", "minimum": 0 },
+        "reportUrl": { "type": ["string", "null"], "description": "Shareable link to the full report, or null if none was stored." },
+        "categoryScores": {
+          "type": "object",
+          "required": ["seo", "security", "performance", "aiReadiness", "structure"],
+          "properties": {
+            "seo": { "$ref": "#/$defs/score" },
+            "security": { "$ref": "#/$defs/score" },
+            "performance": { "$ref": "#/$defs/score" },
+            "aiReadiness": { "$ref": "#/$defs/score" },
+            "structure": { "$ref": "#/$defs/score" }
+          }
+        },
+        "summary": {
+          "type": "object",
+          "required": ["passed", "totalIssues", "critical", "important", "optional"],
+          "properties": {
+            "passed": { "$ref": "#/$defs/count" },
+            "totalIssues": { "$ref": "#/$defs/count" },
+            "critical": { "$ref": "#/$defs/count" },
+            "important": { "$ref": "#/$defs/count" },
+            "optional": { "$ref": "#/$defs/count" }
+          }
+        },
+        "issues": { "type": "array", "items": { "$ref": "#/$defs/issue" } },
+        "fixFirst": { "$ref": "#/$defs/fixFirst" },
+        "gradingVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "Version of STANDARD.md the scores follow." },
+        "scope": { "type": "array", "items": { "type": "string" }, "description": "What the scores don't claim." },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "isSSR": { "type": "boolean" },
+            "hasLlmsTxt": { "type": "boolean" },
+            "hasMcpEndpoint": { "type": "boolean" },
+            "jsonLdCount": { "$ref": "#/$defs/count" }
+          }
+        }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "required": ["id", "category", "severity", "description", "impact", "affectedPage", "suggestedFix"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "Stable ID for this issue; pass it to the MCP get_issue_fix tool." },
+        "category": { "type": "string", "minLength": 1, "description": "Category of the finding, for example seo, security, performance, structure or ai-readiness." },
+        "severity": { "type": "string", "enum": ["critical", "important", "optional"] },
+        "description": { "type": "string", "minLength": 1 },
+        "impact": { "type": "string" },
+        "affectedPage": { "type": "string", "minLength": 1 },
+        "suggestedFix": { "type": "string", "minLength": 1, "description": "Always present: what to change to fix the issue." },
+        "codeExample": { "type": "string" },
+        "ruleId": { "type": "string", "pattern": "^[A-Z]{3}-[A-Z0-9]{2}$", "description": "Rule ID in rules.json (for example SEO-03). Some internal checks use IDs not in the public rules, such as AIC-R1." },
+        "pointsRecoverable": { "type": "number", "minimum": 0, "description": "Overall Vibe2A points that fixing only this issue would return." },
+        "effort": { "type": "string", "enum": ["small", "medium", "large"] }
+      }
+    },
+    "fixFirst": {
+      "type": "object",
+      "required": ["currentScore", "currentGrade", "projectedScore", "projectedGrade", "issueIds", "note"],
+      "properties": {
+        "currentScore": { "$ref": "#/$defs/score" },
+        "currentGrade": { "$ref": "#/$defs/grade" },
+        "projectedScore": { "$ref": "#/$defs/score" },
+        "projectedGrade": { "$ref": "#/$defs/grade" },
+        "issueIds": { "type": "array", "items": { "type": "string" }, "minItems": 1, "maxItems": 5, "description": "IDs from issues, in the order to fix them." },
+        "note": { "type": "string" }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": ["success", "code", "error", "message"],
+      "properties": {
+        "success": { "const": false },
+        "code": { "type": "string", "enum": ["INVALID_URL", "BLOCKED_URL", "URL_UNREACHABLE", "TIMEOUT", "RESPONSE_TOO_LARGE", "RATE_LIMITED", "INTERNAL_ERROR"] },
+        "error": { "type": "string" },
+        "message": { "type": "string" },
+        "retryAfter": { "type": "integer", "minimum": 0, "description": "Seconds to wait before retrying (RATE_LIMITED)." },
+        "limit": { "type": "integer", "minimum": 0 },
+        "tier": { "type": "string" }
+      }
+    }
+  }
+}

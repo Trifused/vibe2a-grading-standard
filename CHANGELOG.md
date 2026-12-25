@@ -2,6 +2,21 @@
 
 Versions follow [section 11 of the standard](STANDARD.md#11-versions-and-changes).
 
+## 1.1.0, API response schema (2026-12-25)
+
+- Added [`schema/grade-response.schema.json`](schema/grade-response.schema.json),
+  a JSON Schema for the `POST /api/v1/grade` and MCP `grade_site` response, with
+  real success and error examples in `schema/examples/`.
+- Documented the response contract in [section 12.1](STANDARD.md#121-api-response-format):
+  `suggestedFix` is always present, new optional fields can be added, and
+  breaking changes need `/api/v2/`. Listed the four `ruleId` values the code
+  uses that aren't rules here.
+- `scripts/check.mjs` now validates the examples against the schema (with
+  `scripts/schema-lite.mjs`, no dependencies), and GitHub runs it on every push
+  and pull request.
+
+**Score impact:** none. The grading version stays 1.1.0.
+
 ## 1.1.0, documentation update (2026-12-24)
 
 - Added [`RUBRIC.md`](RUBRIC.md): every rule in one table, with what it's worth in

@@ -24,6 +24,8 @@ claim, a security audit, a speed test or legal advice.
 - [`RUBRIC.md`](RUBRIC.md): every rule in one table, with what it's worth overall
   and the effort to fix it
 - [`tests/vectors.json`](tests/vectors.json): sample pages and their exact scores
+- [`schema/grade-response.schema.json`](schema/grade-response.schema.json): JSON
+  Schema for the API and MCP response, with [real examples](schema/examples/)
 - [`reference/`](reference/README.md): 20 real websites and their scores
 - [`CHANGELOG.md`](CHANGELOG.md): what changed and how scores were affected
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): how to challenge a rule or suggest one
@@ -43,8 +45,9 @@ check it against them.
 
 ## Check this repository
 
-This confirms that the document, the rules, the rubric and the sample scores agree. It needs
-Node 18 or later and has no dependencies.
+This confirms that the document, the rules, the rubric and the sample scores agree,
+and that the example API responses match the schema. It needs Node 18 or later
+and has no dependencies. GitHub runs it on every push and pull request.
 
 ```bash
 node scripts/check.mjs

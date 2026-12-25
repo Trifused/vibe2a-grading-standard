@@ -324,6 +324,25 @@ Versions use `MAJOR.MINOR.PATCH`.
 - When you quote a score, include the grading version, the exact URL submitted
   and the date of the scan.
 
+### 12.1 API response format
+
+[`schema/grade-response.schema.json`](schema/grade-response.schema.json) is a
+JSON Schema (draft 2020-12) for the response of `POST /api/v1/grade`, which the
+MCP `grade_site` tool also returns. A response is either a report
+(`success: true`) or an error (`success: false`, with a `code`). Real examples
+are in [`schema/examples/`](schema/examples/).
+
+- Every issue has a `suggestedFix`. `ruleId`, `pointsRecoverable` and `effort`
+  are present when the issue maps to a scoring rule.
+- New optional fields can be added without a new major version, so clients
+  must ignore fields they don't know. Removing or renaming a field, or changing
+  its type, needs a new major version of the API path (`/api/v2/`).
+- A few `ruleId` values aren't rules in this standard. `AIM-01` and `AIM-02`
+  name the "without one of them" and "not valid JSON" rows of the MCP table in
+  section 8.4. `AIC-R1` and `AIC-R2` come from comparing the page with a
+  JavaScript-rendered copy, which only runs where rendering is available; the
+  public API reads raw HTML only (KI-09), so they don't normally appear.
+
 ## 13. References
 
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/) and [WAI-ARIA 1.2](https://www.w3.org/TR/wai-aria-1.2/)

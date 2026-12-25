@@ -1,7 +1,9 @@
-// Checks that STANDARD.md, rules.json, RUBRIC.md and tests/vectors.json agree.
+// Checks that STANDARD.md, rules.json, RUBRIC.md and tests/vectors.json agree,
+// and that the example API responses match schema/grade-response.schema.json.
 // Run: node scripts/check.mjs (Node 18 or later, no dependencies)
 import { readFileSync } from "node:fs";
 import { renderRubric } from "./rubric.mjs";
+import { unsupportedKeywords, validate } from "./schema-lite.mjs";
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
 const spec = JSON.parse(read("rules.json"));
@@ -83,8 +85,34 @@ for (const r of spec.rules) {
 // RUBRIC.md is built from rules.json
 check(read("RUBRIC.md") === renderRubric(spec), "RUBRIC.md is out of date: run node scripts/rubric.mjs");
 
+// The response schema and its examples
+const schema = JSON.parse(read("schema/grade-response.schema.json"));
+const examples = ["success", "error-invalid-url"];
+for (const path of unsupportedKeywords(schema)) check(false, `schema uses ${path}, which scripts/schema-lite.mjs doesn't check`);
+// Rule IDs the scoring code uses that aren't public rules (STANDARD.md, section 12.1)
+const internalRuleIds = new Set(["AIC-R1", "AIC-R2", "AIM-01", "AIM-02"]);
+for (const name of examples) {
+  const example = JSON.parse(read(`schema/examples/${name}.json`));
+  for (const message of validate(schema, example)) check(false, `schema/examples/${name}.json: ${message}`);
+  if (example.success !== true) continue;
+  const { issues, summary, fixFirst } = example;
+  check(example.gradingVersion === spec.version, `${name}: gradingVersion is not ${spec.version}`);
+  check(summary.totalIssues === issues.length, `${name}: summary.totalIssues doesn't match the issues`);
+  for (const level of ["critical", "important", "optional"]) {
+    check(summary[level] === issues.filter((i) => i.severity === level).length, `${name}: summary.${level} doesn't match the issues`);
+  }
+  for (const i of issues) {
+    if (i.ruleId) check(rules.has(i.ruleId) || internalRuleIds.has(i.ruleId), `${name}: unknown ruleId ${i.ruleId}`);
+  }
+  if (fixFirst) {
+    const ids = new Set(issues.map((i) => i.id));
+    check(fixFirst.issueIds.every((id) => ids.has(id)), `${name}: fixFirst lists an issue ID that isn't in issues`);
+    check(fixFirst.currentScore === example.overallScore && fixFirst.currentGrade === example.grade, `${name}: fixFirst doesn't start from the overall score`);
+  }
+}
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);
 }
-console.log(`OK: ${rules.size} rules and ${vectors.length} test vectors agree.`);
+console.log(`OK: ${rules.size} rules and ${vectors.length} test vectors agree; ${examples.length} example responses match the schema.`);
