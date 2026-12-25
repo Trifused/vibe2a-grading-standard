@@ -2,7 +2,7 @@
 
 Versions follow [section 11 of the standard](STANDARD.md#11-versions-and-changes).
 
-## 1.2.0, brand signals (draft, 2026-12-25)
+## 1.2.0, brand signals (2026-12-25)
 
 Seven new checks that a page says which site and organization it belongs to,
 in the places search engines, AI tools and social sites read. They check that
@@ -31,9 +31,9 @@ icon, a site name, an organization logo and `sameAs`, and an absolute
 `mixed-content` 89 → 88. A page can lose at most 15 SEO points (3 overall) and
 13 structured data points (about 1 overall without MCP).
 
-**Before release:** re-score the [20 reference sites](reference/README.md) with
-this version and publish the changes here. TriFused approves the release
-(section 11).
+**Approved** by TriFused on 2026-12-25 (section 11). Still to do before the
+grader runs 1.2.0: re-score the [20 reference sites](reference/README.md) and
+add the changes here.
 
 ## 1.1.0, API response schema (2026-12-25)
 
